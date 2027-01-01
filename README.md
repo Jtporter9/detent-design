@@ -2,13 +2,15 @@
 
 The Pixel Peak Labs design system: 73 React components, tokens, motion and four full-page patterns.
 
+<a href="https://design.jtporter.dev/detent/">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/images/detent-dark.png">
   <img alt="A studio dashboard built with Detent: figures, a line chart, an invoice table, a calendar and a booking form" src=".github/images/detent-light.png">
 </picture>
+</a>
 
 - **Guide:** [docs/guide.md](docs/guide.md). Read it before building a screen.
-- **Live previews:** https://claude.ai/artifact/UXGorA7bd2TFd22AuRWbfp (built from this repo with `npm run build`, in `artifact/project`)
+- **Site:** [design.jtporter.dev/detent](https://design.jtporter.dev/detent/). Every component with a live demo and its code, and the [page patterns](https://design.jtporter.dev/detent/patterns/).
 - **Changes:** [CHANGELOG.md](CHANGELOG.md)
 
 ## Use it in a project
