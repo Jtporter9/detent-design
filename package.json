@@ -10,7 +10,8 @@
     "typecheck": "tsc -p tests/types",
     "prepack": "npm run build",
     "size": "node scripts/size.mjs",
-    "patterns": "npm run build && node scripts/patterns.mjs"
+    "patterns": "npm run build && node scripts/patterns.mjs",
+    "screenshot": "npm run build && node scripts/screenshot.mjs"
   },
   "keywords": [],
   "author": "Pixel Peak Labs LLC",

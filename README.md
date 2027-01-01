@@ -2,6 +2,11 @@
 
 The Pixel Peak Labs design system: 73 React components, tokens, motion and four full-page patterns.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/detent-dark.png">
+  <img alt="A studio dashboard built with Detent: figures, a line chart, an invoice table, a calendar and a booking form" src=".github/images/detent-light.png">
+</picture>
+
 - **Guide:** [docs/guide.md](docs/guide.md). Read it before building a screen.
 - **Live previews:** https://claude.ai/artifact/UXGorA7bd2TFd22AuRWbfp (built from this repo with `npm run build`, in `artifact/project`)
 - **Changes:** [CHANGELOG.md](CHANGELOG.md)
@@ -56,6 +61,7 @@ npm install
 npx playwright install        # once: Chromium, Firefox and WebKit
 npm run build                 # dist/ and artifact/project/
 npm test                      # every suite, in Chromium
+npm run screenshot            # redraw the picture above, after a change you can see
 BROWSER=webkit npm run test:only     # the same, in Safari's engine
 BROWSER=firefox npm run test:only
 REACT=19 npm run test:only
