@@ -19,4 +19,4 @@ Focus inside the card goes to the target when it closes, so give the target `tab
 540ms. The card is cut into thin strips that follow a funnel, and the target answers with a small pulse. With reduced motion it is simply gone.
 
 ## Where the idea came from
-One of ten micro-interactions Tanner collected on 28 December 2026 from a TikTok by @charles.unemployed. Written from scratch in CSS and the browser's own animation engine, with no library.
+From a set of ten micro-interactions in a TikTok by @charles.unemployed. Written from scratch in CSS and the browser's own animation engine, with no library.

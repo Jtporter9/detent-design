@@ -16,4 +16,4 @@ A small group that fans out one by one when it opens and folds away in reverse.
 Each item springs in from a slight turn on `--dt-spring-pop`. Closing runs backwards and faster, and nothing in it can be pressed meanwhile. With reduced motion they appear together.
 
 ## Where the idea came from
-One of ten micro-interactions Tanner collected on 28 December 2026 from a TikTok by @charles.unemployed. Written from scratch in CSS and the browser's own animation engine, with no library.
+From a set of ten micro-interactions in a TikTok by @charles.unemployed. Written from scratch in CSS and the browser's own animation engine, with no library.

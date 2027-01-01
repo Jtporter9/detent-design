@@ -16,4 +16,4 @@ A soft light around a card or the whole screen while something is listening or w
 Breathes every 1.4 seconds and turns slowly around a card. Full screen it only breathes, which keeps phones cool. With reduced motion it is a still, soft edge.
 
 ## Where the idea came from
-One of ten micro-interactions Tanner collected on 28 December 2026 from a TikTok by @charles.unemployed. Written from scratch in CSS and the browser's own animation engine, with no library.
+From a set of ten micro-interactions in a TikTok by @charles.unemployed. Written from scratch in CSS and the browser's own animation engine, with no library.

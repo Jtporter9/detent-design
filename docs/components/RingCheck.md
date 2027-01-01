@@ -15,4 +15,4 @@ A loading ring that fills, squares off and becomes a checked box.
 The ring closes, its corners tighten, the fill pops on `--dt-spring-pop` and the check is drawn, about 600ms in all. With reduced motion the check fades in, and a spinning ring pulses instead.
 
 ## Where the idea came from
-One of ten micro-interactions Tanner collected on 28 December 2026 from a TikTok by @charles.unemployed. Written from scratch in CSS and the browser's own animation engine, with no library.
+From a set of ten micro-interactions in a TikTok by @charles.unemployed. Written from scratch in CSS and the browser's own animation engine, with no library.

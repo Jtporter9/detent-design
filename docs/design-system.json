@@ -15,7 +15,7 @@
     "by": "Tanner",
     "at": "2027-01-01T12:00:00Z",
     "via": "Claude",
-    "note": "0.9.2: Safari fix in Combobox, quick drops in SortableList and Board"
+    "note": "0.9.3: public site, install from a web address"
   },
   "layout": "files",
   "libraries": [

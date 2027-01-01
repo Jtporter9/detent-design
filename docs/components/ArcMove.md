@@ -17,4 +17,4 @@ Something that travels on a curve when it changes place, instead of in a straigh
 380 to 700ms by distance, with a slight lean that is gone on landing. If it is moved again on the way, it leaves from where it is. With reduced motion it is simply in its new place.
 
 ## Where the idea came from
-One of ten micro-interactions Tanner collected on 28 December 2026 from a TikTok by @charles.unemployed. Written from scratch in CSS and the browser's own animation engine, with no library.
+From a set of ten micro-interactions in a TikTok by @charles.unemployed. Written from scratch in CSS and the browser's own animation engine, with no library.

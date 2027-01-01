@@ -19,4 +19,4 @@ Enter opens it with the cursor in the field, and then searches. Escape clears th
 The field uncovers on `--dt-spring-glide` while the icon stays on the leading edge, then the words fade in. With reduced motion it is simply open.
 
 ## Where the idea came from
-One of ten micro-interactions Tanner collected on 28 December 2026 from a TikTok by @charles.unemployed. Written from scratch in CSS and the browser's own animation engine, with no library.
+From a set of ten micro-interactions in a TikTok by @charles.unemployed. Written from scratch in CSS and the browser's own animation engine, with no library.

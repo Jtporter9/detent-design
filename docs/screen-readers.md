@@ -2,7 +2,7 @@
 
 Automated checks find about half of accessibility problems. This is the other half, done by ear. It takes about 40 minutes per device. 1.0 waits until the table is full.
 
-Open the live previews: https://claude.ai/artifact/UXGorA7bd2TFd22AuRWbfp, or run `npm run patterns` and open `patterns-site/index.html`.
+Open the live previews: https://design.jtporter.dev/detent/components/, or run `npm run patterns` and open `patterns-site/index.html`.
 
 **Turn it on.** iPhone: Settings, Accessibility, VoiceOver (or ask Siri "turn on VoiceOver"). Swipe right for the next thing, double tap to press. Mac: Command F5, then Control Option with the arrow keys. Windows: install NVDA from nvaccess.org, then use Tab and the arrow keys.
 

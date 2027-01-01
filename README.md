@@ -15,14 +15,10 @@ The Pixel Peak Labs design system: 73 React components, tokens, motion and four 
 
 ## Use it in a project
 
-Until it is on a registry, install a release file. Put it in the project so every machine and the deploy can find it:
+Detent is not on npm yet, so install the release file from the site:
 
 ```bash
-# in this repo
-npm pack                       # makes pixelpeaklabs-detent-0.9.2.tgz
-# in the project
-mkdir -p vendor && cp ../detent/pixelpeaklabs-detent-0.9.2.tgz vendor/
-npm install ./vendor/pixelpeaklabs-detent-0.9.2.tgz @fontsource/geist-sans
+npm install https://design.jtporter.dev/detent/releases/detent-0.9.3.tgz @fontsource/geist-sans
 ```
 
 ```tsx

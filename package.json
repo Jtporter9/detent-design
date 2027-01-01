@@ -1,6 +1,6 @@
 {
   "name": "@pixelpeaklabs/detent",
-  "version": "0.9.2",
+  "version": "0.9.3",
   "description": "Detent: the Pixel Peak Labs design system. React components, tokens and motion for client sites.",
   "main": "./dist/index.js",
   "scripts": {
@@ -16,6 +16,7 @@
   "keywords": [],
   "author": "Pixel Peak Labs LLC",
   "license": "MIT",
+  "homepage": "https://design.jtporter.dev/detent/",
   "repository": { "type": "git", "url": "git+https://github.com/Jtporter9/detent-design.git" },
   "dependencies": {
     "@internationalized/date": "^3.12.4",

@@ -2,6 +2,12 @@
 
 Written for the person updating a project. "Do this" means you have to act.
 
+## 0.9.3 (2027-01-01)
+
+No component changed.
+
+- Install from a web address: see the README. Detent now has a [public site](https://design.jtporter.dev/detent/).
+
 ## 0.9.2 (2027-01-01)
 
 Found by the first run in Safari's engine.
