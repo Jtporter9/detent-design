@@ -132,6 +132,8 @@ export function Combobox({ label, hint, error, options, value, defaultValue, onV
   useEffect(() => { const now = state.selectionManager.focusedKey; if (!on) last.current = null; else if (now !== null) last.current = now; else if (last.current !== null && list.some((o) => o.value === last.current)) state.selectionManager.setFocusedKey(last.current); });
   const drop = (v) => { setPicked(many.filter((x) => x !== v)); setSaid(`${nameOf(v)} removed`); if (input.current) input.current.focus(); };
   const show = () => { if (!disabled && !on) state.open(null, 'manual'); };
+  // Safari drops a selection made on focus when the mouse button comes up, unless that mouseup is prevented
+  const fresh = useRef(false);
   const own = {
     onChange: (e) => { typing.current = true; inputProps.onChange(e); typing.current = false; show(); },
     onKeyDown: (e) => { if (e.key === 'Tab') { if (on) close(); return; } if (e.key === 'Backspace' && multiple && !text && many.length) { drop(many[many.length - 1]); return; } inputProps.onKeyDown(e); },
@@ -139,7 +141,7 @@ export function Combobox({ label, hint, error, options, value, defaultValue, onV
   return h('div', { className: cx('dt-field', className) }, label !== undefined ? h('label', { ...labelProps, htmlFor: id || inputProps.id, className: 'dt-field__label' }, label) : null,
     h('div', { ref: anchor, className: 'dt-combo', 'data-bad': bad ? '' : undefined, 'data-off': disabled ? '' : undefined, onPointerDown: (e) => { if (e.target === e.currentTarget) { e.preventDefault(); input.current.focus(); show(); } } },
       multiple ? many.map((v) => h('span', { key: v, className: 'dt-chip' }, nameOf(v), h('button', { type: 'button', disabled, 'aria-label': `Remove ${nameOf(v)}`, onClick: () => drop(v) }, h(Icon, { name: 'x', size: 'sm' })))) : null,
-      h('input', { ...mergeProps({ ...inputProps, ...own }, { onClick: show, onFocus: (e) => { if (!multiple && e.nativeEvent.isTrusted) e.target.select(); } }, rest), id: id || inputProps.id, ref: input, className: 'dt-combo__input', 'aria-invalid': bad ? 'true' : undefined, 'aria-describedby': msg !== undefined ? mid : undefined }),
+      h('input', { ...mergeProps({ ...inputProps, ...own }, { onPointerDown: (e) => { fresh.current = document.activeElement !== e.target; }, onMouseUp: (e) => { if (!multiple && fresh.current) e.preventDefault(); fresh.current = false; }, onClick: show, onFocus: (e) => { if (!multiple && e.nativeEvent.isTrusted) e.target.select(); } }, rest), id: id || inputProps.id, ref: input, className: 'dt-combo__input', 'aria-invalid': bad ? 'true' : undefined, 'aria-describedby': msg !== undefined ? mid : undefined }),
       loading ? h(Loader, { label: 'Searching' }) : h(Icon, { name: 'search', className: 'dt-combo__icon' })),
     on ? h(ListPanel, { state, listProps: listBoxProps, panel, options: list, label: textOf(label) || 'Options', empty: loading ? 'Searching' : emptyText, render: (o, lp) => h('span', { ...lp, className: 'dt-list__label' }, h(Marked, { text: o.label, words }), o.hint !== undefined ? h('span', { className: 'dt-list__hint' }, o.hint) : null) }) : null,
     h('span', { className: 'dt-sr', 'aria-live': 'polite' }, said),

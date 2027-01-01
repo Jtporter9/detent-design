@@ -2,6 +2,14 @@
 
 Written for the person updating a project. "Do this" means you have to act.
 
+## 0.9.2 (2027-01-01)
+
+Found by the first run in Safari's engine.
+
+- Combobox: in Safari, clicking a filled box and typing now replaces the old text. Before, the letters landed in the middle of it and nothing matched.
+- Avatar: a photo that fails right away shows initials. Before, it could stay a broken image.
+- SortableList and Board: an item dropped quickly lands where you let go, even if the phone is slow to draw.
+
 ## 0.9.1 (2027-01-01)
 
 No component changed.

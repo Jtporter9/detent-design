@@ -81,8 +81,8 @@ export function Accordion({ items, defaultOpen = [], multiple = false, as = 'h3'
 const hueOf = (name) => { let n = 0; for (const c of String(name)) n = (n * 31 + c.codePointAt(0)) % 9973; return HUES[n % (HUES.length - 1)]; };
 const initials = (name) => { const w = String(name).trim().split(/\s+/); return (w.length > 1 ? [Array.from(w[0])[0], Array.from(w[w.length - 1])[0]] : Array.from(w[0] || '').slice(0, 2)).join('').toUpperCase(); };
 export function Avatar({ name, src, hue, size = 'md', className, ...rest }) {
-  const [broken, setBroken] = useState(false); useEffect(() => setBroken(false), [src]);
-  return h('span', { role: 'img', 'aria-label': name, 'data-accent': hue || hueOf(name), className: cx('dt-avatar', size !== 'md' && `dt-avatar--${size}`, className), ...rest }, src && !broken ? h('img', { src, alt: '', onError: () => setBroken(true) }) : h('span', { 'aria-hidden': 'true' }, initials(name)));
+  const [broken, setBroken] = useState(null); // the address that failed, so a new one is tried again
+  return h('span', { role: 'img', 'aria-label': name, 'data-accent': hue || hueOf(name), className: cx('dt-avatar', size !== 'md' && `dt-avatar--${size}`, className), ...rest }, src && broken !== src ? h('img', { src, alt: '', onError: () => setBroken(src) }) : h('span', { 'aria-hidden': 'true' }, initials(name)));
 }
 export function AvatarGroup({ people, max = 4, size = 'md', label, className, ...rest }) {
   const shown = people.length > max ? people.slice(0, max) : people; const more = people.length - shown.length;

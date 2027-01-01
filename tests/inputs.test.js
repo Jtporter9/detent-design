@@ -14,12 +14,12 @@ function Demo(){var s=useState('navy');return h('div',{className:'dt-stage dt-st
  h('div',{'data-accent':s[0]},h(D.AccentPicker,{value:s[0],onValueChange:s[1]}),h(D.Button,{variant:'primary',className:'pb'},'Go')),
  h('div',{id:'badges'},D.accents.map(function(n){return h(D.Badge,{key:n,hue:n},n)})))}`;
 let html=fs.readFileSync(S+'_Select-light.html','utf8').replace('react.production.min','react.development').replace('react-dom.production.min','react-dom.development');
-html=html.replace(/(<script>\n)[\s\S]*?(ReactDOM\.createRoot)/,(_,a,b)=>a+T+'\n'+b);fs.writeFileSync('/tmp/swarm-b-tmp/t.html',html);
+html=html.replace(/(<script>\n)[\s\S]*?(ReactDOM\.createRoot)/,(_,a,b)=>a+T+'\n'+b);fs.writeFileSync(S+'/_inputs.html',html);
 (async()=>{const b=await chromium.launch();const errs=[];
 for(const rm of ['no-preference','reduce']){
  const c=await b.newContext({viewport:{width:900,height:1500},reducedMotion:rm});const p=await c.newPage();
  p.on('console',m=>{if(['error','warning'].includes(m.type()))errs.push(m.text())});p.on('pageerror',e=>errs.push(e.message));
- await p.goto('file:///tmp/swarm-b-tmp/t.html');await p.waitForTimeout(300);
+ await p.goto('file://'+S+'/_inputs.html');await p.waitForTimeout(300);
  const anim=async n=>{if(rm==='reduce'){const a=await p.evaluate(()=>document.getAnimations().filter(a=>a.playState==='running'&&a.effect.getComputedTiming().duration>1).map(a=>(a.effect.target.className||'')+':'+(a.transitionProperty||a.animationName)));ok('reduced '+n,!a.length,a)}};
  if(errs.length)console.log(errs.slice(0,3)); await anim('load');
  const val=()=>p.textContent('#sel .dt-select__value');const k=x=>p.keyboard.press(x);
@@ -74,7 +74,7 @@ for(const rm of ['no-preference','reduce']){
  await c.close();
 }
 // defaultOpen focus + contrast in every theme
-for(const th of ['light','dark','cobalt-light','cobalt-dark','pine-light','pine-dark','mulberry-light','mulberry-dark']){for(const nm of ['Select','AccentPicker','RadioGroup','FileDrop']){fs.writeFileSync('/tmp/swarm-b-tmp/v.html',fs.readFileSync(S+`_${nm}-light.html`,'utf8').replace('data-theme="light"',`data-theme="${th}"`));const p=await b.newPage({viewport:{width:880,height:700}});await p.goto('file:///tmp/swarm-b-tmp/v.html');await p.waitForTimeout(400);
+for(const th of ['light','dark','cobalt-light','cobalt-dark','pine-light','pine-dark','mulberry-light','mulberry-dark']){for(const nm of ['Select','AccentPicker','RadioGroup','FileDrop']){fs.writeFileSync(S+'/_v.html',fs.readFileSync(S+`_${nm}-light.html`,'utf8').replace('data-theme="light"',`data-theme="${th}"`));const p=await b.newPage({viewport:{width:880,height:700}});await p.goto('file://'+S+'/_v.html');await p.waitForTimeout(400);
  if(nm==='Select')ok('defaultOpen keeps focus '+th,await p.evaluate(()=>document.activeElement===document.body));
  const bad=await p.evaluate(()=>{const cv=document.createElement('canvas').getContext('2d',{willReadFrequently:true});const px=(cs)=>{cv.clearRect(0,0,1,1);cs.forEach(c=>{cv.fillStyle=c;cv.fillRect(0,0,1,1)});return cv.getImageData(0,0,1,1).data};const lum=d=>[0,1,2].map(i=>{const v=d[i]/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
  const out=[];for(const e of document.querySelectorAll('#root *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.data.trim())||e.tagName==='STYLE'||e.closest('.dt-sr'))continue;let bg=[],x=e,dis=false;for(;x;x=x.parentElement){const s=getComputedStyle(x);if(+s.opacity<1)dis=true;bg.unshift(s.backgroundColor)}if(dis)continue;const B=lum(px(bg)),C=lum(px([...bg,getComputedStyle(e).color]));const r=(Math.max(B,C)+.05)/(Math.min(B,C)+.05);if(r<4.5)out.push(e.className+' '+e.textContent.slice(0,20)+' '+r.toFixed(2))}return out});ok('contrast '+nm+' '+th,!bad.length,bad);await p.close();}}

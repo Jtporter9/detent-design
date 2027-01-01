@@ -12,10 +12,10 @@ Until it is on a registry, install a release file. Put it in the project so ever
 
 ```bash
 # in this repo
-npm pack                       # makes pixelpeaklabs-detent-0.9.1.tgz
+npm pack                       # makes pixelpeaklabs-detent-0.9.2.tgz
 # in the project
-mkdir -p vendor && cp ../detent/pixelpeaklabs-detent-0.9.1.tgz vendor/
-npm install ./vendor/pixelpeaklabs-detent-0.9.1.tgz @fontsource/geist-sans
+mkdir -p vendor && cp ../detent/pixelpeaklabs-detent-0.9.2.tgz vendor/
+npm install ./vendor/pixelpeaklabs-detent-0.9.2.tgz @fontsource/geist-sans
 ```
 
 ```tsx

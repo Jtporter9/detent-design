@@ -87,10 +87,11 @@ function useSorter({ groups, commit, nameOf, groupName, lockX = false }) {
     const end = () => { window.clearTimeout(timer); window.cancelAnimationFrame(frame); window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', cancel); window.removeEventListener('touchmove', noScroll); window.removeEventListener('keydown', key, true); document.documentElement.classList.remove('dt-dragging'); if (ghost) ghost.remove(); stop.current = null; };
     const cancel = (v) => { plan1 = live.current.groups; up(v, true); };
     const up = (v, canceled) => {
-      if (v && v.pointerId !== undefined && v.pointerId !== e.pointerId) return; if (!ghost) { end(); return; } const g = ghost; ghost = null; end(); if (canceled) setPlan(plan1);
+      if (v && v.pointerId !== undefined && v.pointerId !== e.pointerId) return; if (!ghost) { end(); return; } if (v && v.clientX !== undefined && !canceled) { px = v.clientX; py = v.clientY; aim(); } const g = ghost; ghost = null; end(); if (canceled) setPlan(plan1);
       window.addEventListener('click', noClick, { capture: true, once: true }); window.setTimeout(() => window.removeEventListener('click', noClick, true), 0);
-      const land = () => { g.remove(); if (stop.current === land) stop.current = null; finish(id, plan1); }; const slot = els().find((q) => q.dataset.sortId === id); if (live.current.reduced || !slot || canceled) { land(); return; }
-      stop.current = land; const r = slot.getBoundingClientRect(); g.removeAttribute('data-up'); g.setAttribute('data-drop', ''); g.style.transform = `translate(${r.left}px, ${r.top}px)`; window.setTimeout(() => { if (stop.current === land) land(); }, 230);
+      const land = () => { g.remove(); if (stop.current === land) stop.current = null; finish(id, plan1); }; if (live.current.reduced || canceled) { land(); return; }
+      // the last move may not have been drawn yet on a slow phone: fly to the place it ends up in
+      stop.current = land; window.requestAnimationFrame(() => { const slot = stop.current === land && els().find((q) => q.dataset.sortId === id); if (!slot) return; const r = slot.getBoundingClientRect(); g.removeAttribute('data-up'); g.setAttribute('data-drop', ''); g.style.transform = `translate(${r.left}px, ${r.top}px)`; }); window.setTimeout(() => { if (stop.current === land) land(); }, 230);
     };
     stop.current = end; if (touch) timer = window.setTimeout(lift, 260); else if (onHandle && e.pointerType !== 'mouse') e.preventDefault();
     window.addEventListener('pointermove', move, { passive: false }); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', cancel); window.addEventListener('touchmove', noScroll, { passive: false }); window.addEventListener('keydown', key, true);
