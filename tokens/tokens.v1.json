@@ -1,0 +1,588 @@
+{
+  "name": "Detent",
+  "version": 1,
+  "color": {
+    "themes": [
+      {
+        "id": "light",
+        "name": "Light"
+      },
+      {
+        "id": "dark",
+        "name": "Dark"
+      }
+    ],
+    "tokens": [
+      {
+        "name": "background",
+        "value": {
+          "light": "#f5f4f0",
+          "dark": "#131210"
+        },
+        "usage": "Page background. The quiet bench everything sits on."
+      },
+      {
+        "name": "card",
+        "value": {
+          "light": "#fdfcfa",
+          "dark": "#1a1917"
+        },
+        "usage": "Cards, the raised cap inside Tabs, field wells. One step up from `background`."
+      },
+      {
+        "name": "popover",
+        "value": {
+          "light": "#fdfcfa",
+          "dark": "#201e1c"
+        },
+        "usage": "Menus, popovers and floating panels."
+      },
+      {
+        "name": "muted",
+        "value": {
+          "light": "#eceae4",
+          "dark": "#24221f"
+        },
+        "usage": "Sunk wells: the Tabs track, the Switch track when off, the Progress rail, neutral badges."
+      },
+      {
+        "name": "accent",
+        "value": {
+          "light": "#e4e1d9",
+          "dark": "#2d2a27"
+        },
+        "usage": "Hover and selected-row surface (shadcn meaning: a neutral step, not the brand hue)."
+      },
+      {
+        "name": "secondary",
+        "value": {
+          "light": "#fdfcfa",
+          "dark": "#24221f"
+        },
+        "usage": "Face of the secondary button and other neutral keys."
+      },
+      {
+        "name": "inverse",
+        "value": {
+          "light": "#1b1a17",
+          "dark": "#efece6"
+        },
+        "usage": "The toast slab and other surfaces that flip against the page."
+      },
+      {
+        "name": "foreground",
+        "value": {
+          "light": "#1b1a17",
+          "dark": "#efece6"
+        },
+        "usage": "Primary text and icons, on `background`, `card`, `popover`, `muted`, `accent` and `secondary`."
+      },
+      {
+        "name": "foreground-soft",
+        "value": {
+          "light": "#55524b",
+          "dark": "#aaa59b"
+        },
+        "usage": "Secondary text: descriptions, inactive tabs, on `background`, `card`, `muted` and `accent`."
+      },
+      {
+        "name": "muted-foreground",
+        "value": {
+          "light": "#66625a",
+          "dark": "#918c82"
+        },
+        "usage": "Meta, captions, placeholders, on `background`, `card`, `popover` and `muted`. Never body copy."
+      },
+      {
+        "name": "inverse-foreground",
+        "value": {
+          "light": "#f5f4f0",
+          "dark": "#1b1a17"
+        },
+        "usage": "Text and icons on `inverse`."
+      },
+      {
+        "name": "border",
+        "value": {
+          "light": "#1b1a171a",
+          "dark": "#efece61a"
+        },
+        "usage": "Decorative hairlines only: card outlines, dividers. `foreground` at 10%."
+      },
+      {
+        "name": "input",
+        "value": {
+          "light": "#8a857b",
+          "dark": "#76726a"
+        },
+        "usage": "The boundary of anything you can operate: field edges, key outlines, unchecked boxes. Holds 3:1 on `background`, `card` and `muted`."
+      },
+      {
+        "name": "edge",
+        "value": "{input}",
+        "usage": "The pressed edge under neutral keys (secondary button, switch thumb, checkbox, interactive card). An alias of `input`; break the alias to tune it."
+      },
+      {
+        "name": "ring",
+        "value": {
+          "light": "#1b1a17",
+          "dark": "#efece6"
+        },
+        "usage": "Focus ring, 2px solid with a 2px offset, on `background`, `card` and `muted`. Neutral so it survives any client accent."
+      },
+      {
+        "name": "primary",
+        "value": {
+          "light": "#f5b81a",
+          "dark": "#ffc83d"
+        },
+        "usage": "The one brand hue: primary button face, checked boxes, the switch when on, completed steps. Swap this per client."
+      },
+      {
+        "name": "primary-foreground",
+        "value": {
+          "light": "#1b1a17",
+          "dark": "#1b1a17"
+        },
+        "usage": "Text and icons on a `primary` fill (shadcn name)."
+      },
+      {
+        "name": "primary-edge",
+        "value": {
+          "light": "#9a6f00",
+          "dark": "#a67c00"
+        },
+        "usage": "Outline and pressed edge of a `primary` key. Holds 3:1 on `background` and `card`."
+      },
+      {
+        "name": "primary-ink",
+        "value": {
+          "light": "#7a5600",
+          "dark": "#ffc83d"
+        },
+        "usage": "The brand hue as text or a small mark: links, stream dots, the accent text in a tinted badge. On `background`, `card`, `muted` and `primary-soft`."
+      },
+      {
+        "name": "primary-soft",
+        "value": {
+          "light": "#fbefc9",
+          "dark": "#3a2f0c"
+        },
+        "usage": "Tint behind `primary-ink`."
+      },
+      {
+        "name": "destructive",
+        "value": {
+          "light": "#c62f2f",
+          "dark": "#ff7468"
+        },
+        "usage": "Fill of a destructive button. Only for actions that delete or cannot be undone."
+      },
+      {
+        "name": "destructive-foreground",
+        "value": {
+          "light": "#fffbf8",
+          "dark": "#1f0f0d"
+        },
+        "usage": "Text on a `destructive` fill (shadcn name)."
+      },
+      {
+        "name": "destructive-edge",
+        "value": {
+          "light": "#8a1b1b",
+          "dark": "#b04238"
+        },
+        "usage": "Outline and pressed edge of a destructive key."
+      },
+      {
+        "name": "destructive-ink",
+        "value": {
+          "light": "#b02525",
+          "dark": "#ff8a7f"
+        },
+        "usage": "Error text and icons, on `background`, `card` and `destructive-soft`. Always with a word."
+      },
+      {
+        "name": "destructive-soft",
+        "value": {
+          "light": "#fbe3e0",
+          "dark": "#3b1512"
+        },
+        "usage": "Tint behind `destructive-ink`."
+      },
+      {
+        "name": "success",
+        "value": {
+          "light": "#0b6f61",
+          "dark": "#4fd1b5"
+        },
+        "usage": "Success text and icons, on `background`, `card` and `success-soft`. Leans teal so it never depends on telling red from green; always with a word."
+      },
+      {
+        "name": "success-soft",
+        "value": {
+          "light": "#d9f2ec",
+          "dark": "#0e2c27"
+        },
+        "usage": "Tint behind `success`."
+      },
+      {
+        "name": "warning",
+        "value": {
+          "light": "#96480a",
+          "dark": "#ffa65c"
+        },
+        "usage": "Warning text and icons, on `background`, `card` and `warning-soft`. Always with a word."
+      },
+      {
+        "name": "warning-soft",
+        "value": {
+          "light": "#fce8d2",
+          "dark": "#3a200a"
+        },
+        "usage": "Tint behind `warning`."
+      },
+      {
+        "name": "card-foreground",
+        "value": "{foreground}",
+        "usage": "shadcn name: text on `card`."
+      },
+      {
+        "name": "popover-foreground",
+        "value": "{foreground}",
+        "usage": "shadcn name: text on `popover`."
+      },
+      {
+        "name": "secondary-foreground",
+        "value": "{foreground}",
+        "usage": "shadcn name: text on `secondary`."
+      },
+      {
+        "name": "accent-foreground",
+        "value": "{foreground}",
+        "usage": "shadcn name: text on `accent`."
+      },
+      {
+        "name": "on-primary",
+        "value": "{primary-foreground}",
+        "usage": "Same as `primary-foreground`, under the name Detent components read. Set it whenever you set `primary`."
+      },
+      {
+        "name": "on-destructive",
+        "value": "{destructive-foreground}",
+        "usage": "Same as `destructive-foreground`."
+      }
+    ]
+  },
+  "type": {
+    "fonts": [],
+    "families": {
+      "display": "Geist, \"Geist Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "body": "Geist, \"Geist Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "mono": "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
+    },
+    "groups": [
+      {
+        "name": "Display",
+        "family": "display",
+        "note": "Geist at 600, from 22px up. Headings only: labels and buttons stay at 500.",
+        "styles": [
+          {
+            "name": "hero",
+            "fontSize": "72px",
+            "lineHeight": "76px",
+            "fontWeight": 600,
+            "letterSpacing": "-0.02em",
+            "sample": "Press it. It presses back",
+            "usage": "One per page: the landing headline, the line KineticText sets."
+          },
+          {
+            "name": "display",
+            "fontSize": "56px",
+            "lineHeight": "60px",
+            "fontWeight": 600,
+            "letterSpacing": "-0.02em",
+            "sample": "Every control has travel",
+            "usage": "Section openers on marketing pages."
+          },
+          {
+            "name": "headline",
+            "fontSize": "40px",
+            "lineHeight": "44px",
+            "fontWeight": 600,
+            "letterSpacing": "-0.01em",
+            "sample": "Ship the same press twice",
+            "usage": "Section heads; page titles on wide app screens."
+          },
+          {
+            "name": "title",
+            "fontSize": "28px",
+            "lineHeight": "34px",
+            "fontWeight": 600,
+            "sample": "Billing settings",
+            "usage": "Page titles in apps, dialog titles."
+          },
+          {
+            "name": "subtitle",
+            "fontSize": "22px",
+            "lineHeight": "28px",
+            "fontWeight": 600,
+            "sample": "Notification rules",
+            "usage": "Card titles and sub-sections. The smallest heading size."
+          }
+        ]
+      },
+      {
+        "name": "Text",
+        "family": "body",
+        "note": "Geist at 400 and 500. Everything that is not a heading.",
+        "styles": [
+          {
+            "name": "lead",
+            "fontSize": "18px",
+            "lineHeight": "28px",
+            "fontWeight": 400,
+            "sample": "Controls that answer the hand that presses them.",
+            "usage": "The one sentence under a hero or section head, in `foreground-soft`."
+          },
+          {
+            "name": "body",
+            "fontSize": "16px",
+            "lineHeight": "24px",
+            "fontWeight": 400,
+            "sample": "Saved 12 changes to the March invoice run.",
+            "usage": "Default text. Never smaller for running copy."
+          },
+          {
+            "name": "body-strong",
+            "fontSize": "16px",
+            "lineHeight": "24px",
+            "fontWeight": 500,
+            "sample": "Invoice run",
+            "usage": "Inline emphasis and list titles. Weight, not italics."
+          },
+          {
+            "name": "label",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": 500,
+            "sample": "Email address",
+            "usage": "Field labels, button and tab labels, table heads. Sentence case, untracked."
+          },
+          {
+            "name": "small",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": 400,
+            "sample": "We only use this to send receipts.",
+            "usage": "Hints, descriptions in dense UI, toast body."
+          },
+          {
+            "name": "caption",
+            "fontSize": "12px",
+            "lineHeight": "16px",
+            "fontWeight": 400,
+            "letterSpacing": "0.01em",
+            "sample": "Updated 4 minutes ago",
+            "usage": "Meta and badges, in `muted-foreground`. The floor: nothing is set smaller."
+          },
+          {
+            "name": "figure",
+            "fontSize": "32px",
+            "lineHeight": "36px",
+            "fontWeight": 500,
+            "sample": "1,284",
+            "usage": "Stat figures and SlidingNumber. Tabular numerals."
+          }
+        ]
+      },
+      {
+        "name": "Code",
+        "family": "mono",
+        "note": "The system mono, for code only. Not a brand face: never on labels, meta or figures.",
+        "styles": [
+          {
+            "name": "code",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": 400,
+            "sample": "npx shadcn@latest add button",
+            "usage": "Code and terminal commands only."
+          }
+        ]
+      }
+    ]
+  },
+  "spacing": {
+    "tokens": [
+      {
+        "name": "space-1",
+        "value": "4px",
+        "usage": "Icon-to-label nudge, the padding inside the Tabs well."
+      },
+      {
+        "name": "space-2",
+        "value": "8px",
+        "usage": "Gap between an icon and its label, between badge parts."
+      },
+      {
+        "name": "space-3",
+        "value": "12px",
+        "usage": "Inline gap between sibling controls; field horizontal padding."
+      },
+      {
+        "name": "space-4",
+        "value": "16px",
+        "usage": "Button horizontal padding, the page gutter on phones."
+      },
+      {
+        "name": "space-5",
+        "value": "20px",
+        "usage": "Compact card padding."
+      },
+      {
+        "name": "space-6",
+        "value": "24px",
+        "usage": "Card padding, gap between cards."
+      },
+      {
+        "name": "space-8",
+        "value": "32px",
+        "usage": "Page gutter on desktop, gap between groups."
+      },
+      {
+        "name": "space-10",
+        "value": "40px",
+        "usage": "Between a section head and its body."
+      },
+      {
+        "name": "space-12",
+        "value": "48px",
+        "usage": "Between sections in an app screen."
+      },
+      {
+        "name": "space-16",
+        "value": "64px",
+        "usage": "Between sections on a narrow landing page."
+      },
+      {
+        "name": "space-24",
+        "value": "96px",
+        "usage": "Between landing sections; nav to hero."
+      },
+      {
+        "name": "space-32",
+        "value": "128px",
+        "usage": "The largest landing gap."
+      }
+    ]
+  },
+  "radius": {
+    "tokens": [
+      {
+        "name": "radius",
+        "value": "10px",
+        "usage": "shadcn base radius. Same value as `radius-md`, so a shadcn project that reads `--radius` lands on Detent's control corner."
+      },
+      {
+        "name": "radius-xs",
+        "value": "4px",
+        "usage": "The floor: checkmarks, keycaps, the smallest nested corner."
+      },
+      {
+        "name": "radius-sm",
+        "value": "6px",
+        "usage": "Badges, the cap inside the Tabs well (10 minus 4 padding), checkbox."
+      },
+      {
+        "name": "radius-md",
+        "value": "10px",
+        "usage": "Controls: buttons, fields, the Tabs well, toasts, dock keys."
+      },
+      {
+        "name": "radius-lg",
+        "value": "14px",
+        "usage": "Cards."
+      },
+      {
+        "name": "radius-xl",
+        "value": "18px",
+        "usage": "Panels, dialogs, the dock (14 plus 4 padding)."
+      },
+      {
+        "name": "radius-full",
+        "value": "999px",
+        "usage": "Switch track and thumb, loader dots, the live dot. Never buttons, never cards."
+      }
+    ]
+  },
+  "shadow": {
+    "note": "Depth comes from the hard edge and from surface steps. These three are all the blur the system has.",
+    "tokens": [
+      {
+        "name": "shadow-well",
+        "value": {
+          "light": "inset 0 2px 0 #1b1a1714",
+          "dark": "inset 0 2px 0 #0a090866"
+        },
+        "usage": "The sunk top edge inside fields and wells: the inverse of a key's raised edge. No blur."
+      },
+      {
+        "name": "shadow-sm",
+        "value": {
+          "light": "0 1px 2px #1b1a170f",
+          "dark": "none"
+        },
+        "usage": "Resting cards on `background`, light theme only."
+      },
+      {
+        "name": "shadow-float",
+        "value": {
+          "light": "0 1px 2px #1b1a170f, 0 8px 24px #1b1a1714",
+          "dark": "none"
+        },
+        "usage": "Things that float over content: popovers, the toast stack. Dark theme uses the surface step and a hairline instead."
+      }
+    ]
+  },
+  "travel": {
+    "note": "How far a key moves when pressed, and how thick its edge is at rest. One value does both.",
+    "tokens": [
+      {
+        "name": "travel-sm",
+        "value": "2px",
+        "usage": "Small keys: checkbox, switch thumb, small buttons, the Tabs cap."
+      },
+      {
+        "name": "travel-md",
+        "value": "3px",
+        "usage": "Default buttons, dock keys, interactive cards."
+      },
+      {
+        "name": "travel-lg",
+        "value": "4px",
+        "usage": "Large buttons."
+      }
+    ]
+  },
+  "control": {
+    "note": "Control heights, edge not included.",
+    "tokens": [
+      {
+        "name": "control-sm",
+        "value": "32px",
+        "usage": "Dense app chrome and toolbars."
+      },
+      {
+        "name": "control-md",
+        "value": "40px",
+        "usage": "Default buttons and fields."
+      },
+      {
+        "name": "control-lg",
+        "value": "48px",
+        "usage": "Marketing pages and touch-first screens."
+      }
+    ]
+  }
+}

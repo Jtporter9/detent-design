@@ -1,0 +1,7 @@
+node_modules/
+dist/
+artifact/
+tests/.cache/
+*.tgz
+.DS_Store
+patterns-site/

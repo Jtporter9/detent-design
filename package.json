@@ -1,0 +1,70 @@
+{
+  "name": "@pixelpeaklabs/detent",
+  "version": "0.9.0",
+  "description": "Detent: the Pixel Peak Labs design system. React components, tokens and motion for client sites.",
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node tests/run.js",
+    "test:only": "node tests/run.js",
+    "typecheck": "tsc -p tests/types",
+    "prepack": "npm run build",
+    "size": "node scripts/size.mjs",
+    "patterns": "npm run build && node scripts/patterns.mjs"
+  },
+  "keywords": [],
+  "author": "Pixel Peak Labs LLC",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@internationalized/date": "^3.12.4",
+    "react-aria": "^3.54.0",
+    "react-stately": "^3.52.0"
+  },
+  "devDependencies": {
+    "@fontsource/geist-sans": "^6.0.2",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.63.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^7.1.2"
+  },
+  "type": "module",
+  "private": true,
+  "sideEffects": [
+    "*.css"
+  ],
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "docs",
+    "patterns/*.tsx",
+    "patterns/*.ts",
+    "patterns/patterns.css",
+    "CHANGELOG.md",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "detent-css": "./dist/css.mjs"
+  },
+  "peerDependencies": {
+    "react": "^18.3.0 || ^19.0.0",
+    "react-dom": "^18.3.0 || ^19.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,17 @@
+
+/* ---------- Windows high contrast: the system picks the colors, so state must not live in a fill alone ---------- */
+@media (forced-colors: active) {
+  /* on: the system's own selection pair */
+  .dt-day[data-on], .dt-slot[aria-checked="true"], .dt-switch[aria-checked="true"], .dt-check[aria-checked="true"] .dt-check__cap, .dt-check[aria-checked="mixed"] .dt-check__cap, .dt-radio[aria-checked="true"] .dt-radio__cap, .dt-step[data-state="done"] .dt-step__cap, .dt-badge--primary, .dt-btn--primary .dt-btn__face, [aria-checked="true"] > .dt-list__switch { forced-color-adjust: none; background-color: Highlight; border-color: Highlight; color: HighlightText; }
+  .dt-switch[aria-checked="true"] .dt-switch__cap, [aria-checked="true"] > .dt-list__switch > span, .dt-radio[aria-checked="true"] .dt-radio__dot { forced-color-adjust: none; background-color: HighlightText; }
+  .dt-switch__cap, .dt-list__switch > span { background-color: ButtonText; }
+  /* bars, thumbs and lines that are only a fill */
+  .dt-progress__fill, .dt-steps__fill, .dt-slider__fill, .dt-barlist__rail > span, .dt-scrollbar > span, .dt-story__steps::after { forced-color-adjust: none; background: Highlight; }
+  .dt-progress__rail, .dt-slider__rail, .dt-barlist__rail, .dt-tabs__list, .dt-avatar, .dt-badge, .dt-chip, .dt-msg__bubble, .dt-board__col, .dt-time__mark, .dt-toast, .dt-tip, .dt-skel__bar, .dt-alert, .dt-drop { border: 1px solid CanvasText; }
+  /* where you are: an outline replaces the tint */
+  .dt-list__bar[data-on], .dt-spot__lamp[data-on], .dt-tabs__cap { outline: 2px solid Highlight; outline-offset: -2px; }
+  .dt-table tbody tr[data-selected], .dt-dock__key[aria-current="page"] .dt-dock__face, .dt-page[aria-current="page"] .dt-btn__face, .dt-radios--cards .dt-radio[aria-checked="true"] .dt-radio__face { outline: 2px solid Highlight; outline-offset: -2px; }
+  .dt-list__row[aria-disabled="true"], .dt-day[aria-disabled="true"], .dt-slot:disabled, .dt-btn:disabled, .dt-btn[aria-disabled="true"] { opacity: 1; color: GrayText; }
+  /* color is the content here */
+  .dt-heat__cell, .dt-accents__cap, .dt-donut__list span, .dt-legend span, .dt-chart svg, .dt-plot svg, .dt-donut svg, .dt-ring__box svg, .dt-spark { forced-color-adjust: none; }
+}

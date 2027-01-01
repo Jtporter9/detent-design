@@ -1,0 +1,5 @@
+
+/* ---------- accents: data-accent on any element re-hues everything inside it, in every theme ---------- */
+/*ACCENTS*/
+.dt-badge--hue { background-color: var(--primary-soft); color: var(--primary-ink); }
+

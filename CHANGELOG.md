@@ -1,0 +1,34 @@
+# Changelog
+
+Written for the person updating a project. "Do this" means you have to act.
+
+## 0.9.0 (2027-01-01)
+
+The first numbered version. Detent is now a package.
+
+### Do this
+
+- Import from `@pixelpeaklabs/detent` in place of reading `window.Detent`. The claude.ai design system still provides `window.Detent`.
+- Delete copied Detent files and any overrides the project added.
+- Check buttons, menus and tables by eye: 13px and 15px text is gone. Controls are 14px, words people read are 16px.
+- If a script or test finds a Select by `role="combobox"`, look for a button. The open list now holds focus.
+
+### New
+
+- Menu, Select, Combobox, Calendar and DatePicker get their keyboard, touch and screen reader behavior from React Aria. Props have not changed.
+- Date names and screen reader messages follow the reader's language.
+- Windows high contrast mode.
+- `detent-css` writes a stylesheet with only the components you name.
+- React 19, as well as 18.
+- Four patterns: sign-up, checkout, settings and errors.
+
+### Fixed
+
+- On React 19, closed Stagger and Genie panels are really off: nothing inside can take focus.
+- Tabs without panels no longer point screen readers at something that is not there.
+- The hint on a disabled Switch, Checkbox or Slider stays readable, because it says why the control is off.
+- Toasts sit in one live region, so screen readers announce them more reliably.
+
+## Before 0.9.0
+
+Detent lived only as a claude.ai design system. The last version there without this package was `1798766260-6a63` (2026-12-31): stronger contrast, Avatar on the full hue, LabelRows, Geist.

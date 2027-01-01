@@ -1,0 +1,215 @@
+/* Detent — generated from tokens.json */
+:root, [data-theme="light"] {
+  --background: #f5f4f0; /* Page background. The quiet bench everything sits on. */
+  --card: #fdfcfa; /* Cards, the raised cap inside Tabs, field wells. One step up from `background`. */
+  --popover: #fdfcfa; /* Menus, popovers and floating panels. */
+  --muted: #eceae4; /* Sunk wells: the Tabs track, the Switch track when off, the Progress rail, neutral badges. */
+  --accent: #e4e1d9; /* Hover and selected-row surface (shadcn meaning: a neutral step, not the brand hue). */
+  --secondary: #fdfcfa; /* Face of the secondary button and other neutral keys. */
+  --inverse: #1b1a17; /* The toast slab and other surfaces that flip against the page. */
+  --foreground: #1b1a17; /* Primary text and icons, on `background`, `card`, `popover`, `muted`, `accent` and `secondary`. */
+  --foreground-soft: #55524b; /* Secondary text: descriptions, inactive tabs, on `background`, `card`, `muted` and `accent`. */
+  --muted-foreground: #66625a; /* Meta, captions, placeholders, on `background`, `card`, `popover` and `muted`. Never body copy. */
+  --inverse-foreground: #f5f4f0; /* Text and icons on `inverse`. */
+  --border: #1b1a171a; /* Decorative hairlines only: card outlines, dividers. `foreground` at 10%. */
+  --input: #8a857b; /* The boundary of anything you can operate: field edges, key outlines, unchecked boxes. Holds 3:1 on `background`, `card` and `muted`. */
+  --edge: var(--input); /* The pressed edge under neutral keys (secondary button, switch thumb, checkbox, interactive card). An alias of `input`; break the alias to tune it. */
+  --ring: #1b1a17; /* Focus ring, 2px solid with a 2px offset, on `background`, `card` and `muted`. Neutral so it survives any client accent. */
+  --primary: #f5b81a; /* The one brand hue: primary button face, checked boxes, the switch when on, completed steps. Swap this per client. */
+  --primary-foreground: #1b1a17; /* Text and icons on a `primary` fill (shadcn name). */
+  --primary-edge: #9a6f00; /* Outline and pressed edge of a `primary` key. Holds 3:1 on `background` and `card`. */
+  --primary-ink: #7a5600; /* The brand hue as text or a small mark: links, stream dots, the accent text in a tinted badge. On `background`, `card`, `muted` and `primary-soft`. */
+  --primary-soft: #fbefc9; /* Tint behind `primary-ink`. */
+  --destructive: #c62f2f; /* Fill of a destructive button. Only for actions that delete or cannot be undone. */
+  --destructive-foreground: #fffbf8; /* Text on a `destructive` fill (shadcn name). */
+  --destructive-edge: #8a1b1b; /* Outline and pressed edge of a destructive key. */
+  --destructive-ink: #b02525; /* Error text and icons, on `background`, `card` and `destructive-soft`. Always with a word. */
+  --destructive-soft: #fbe3e0; /* Tint behind `destructive-ink`. */
+  --success: #0b6f61; /* Success text and icons, on `background`, `card` and `success-soft`. Leans teal so it never depends on telling red from green; always with a word. */
+  --success-soft: #d9f2ec; /* Tint behind `success`. */
+  --warning: #96480a; /* Warning text and icons, on `background`, `card` and `warning-soft`. Always with a word. */
+  --warning-soft: #fce8d2; /* Tint behind `warning`. */
+  --card-foreground: var(--foreground); /* shadcn name: text on `card`. */
+  --popover-foreground: var(--foreground); /* shadcn name: text on `popover`. */
+  --secondary-foreground: var(--foreground); /* shadcn name: text on `secondary`. */
+  --accent-foreground: var(--foreground); /* shadcn name: text on `accent`. */
+  --on-primary: var(--primary-foreground); /* Same as `primary-foreground`, under the name Detent components read. Set it whenever you set `primary`. */
+  --on-destructive: var(--destructive-foreground); /* Same as `destructive-foreground`. */
+  --shadow-well: inset 0 2px 0 #1b1a1714; /* The sunk top edge inside fields and wells: the inverse of a key's raised edge. No blur. */
+  --shadow-sm: 0 1px 2px #1b1a170f; /* Resting cards on `background`, light theme only. */
+  --shadow-float: 0 1px 2px #1b1a170f, 0 8px 24px #1b1a1714; /* Things that float over content: popovers, the toast stack. Dark theme uses the surface step and a hairline instead. */
+}
+[data-theme="dark"] {
+  --background: #131210;
+  --card: #1a1917;
+  --popover: #201e1c;
+  --muted: #24221f;
+  --accent: #2d2a27;
+  --secondary: #24221f;
+  --inverse: #efece6;
+  --foreground: #efece6;
+  --foreground-soft: #aaa59b;
+  --muted-foreground: #918c82;
+  --inverse-foreground: #1b1a17;
+  --border: #efece61a;
+  --input: #76726a;
+  --edge: var(--input);
+  --ring: #efece6;
+  --primary: #ffc83d;
+  --primary-foreground: #1b1a17;
+  --primary-edge: #a67c00;
+  --primary-ink: #ffc83d;
+  --primary-soft: #3a2f0c;
+  --destructive: #ff7468;
+  --destructive-foreground: #1f0f0d;
+  --destructive-edge: #b04238;
+  --destructive-ink: #ff8a7f;
+  --destructive-soft: #3b1512;
+  --success: #4fd1b5;
+  --success-soft: #0e2c27;
+  --warning: #ffa65c;
+  --warning-soft: #3a200a;
+  --card-foreground: var(--foreground);
+  --popover-foreground: var(--foreground);
+  --secondary-foreground: var(--foreground);
+  --accent-foreground: var(--foreground);
+  --on-primary: var(--primary-foreground);
+  --on-destructive: var(--destructive-foreground);
+  --shadow-well: inset 0 2px 0 #0a090866;
+  --shadow-sm: none;
+  --shadow-float: none;
+}
+:root {
+  --space-1: 4px; /* Icon-to-label nudge, the padding inside the Tabs well. */
+  --space-2: 8px; /* Gap between an icon and its label, between badge parts. */
+  --space-3: 12px; /* Inline gap between sibling controls; field horizontal padding. */
+  --space-4: 16px; /* Button horizontal padding, the page gutter on phones. */
+  --space-5: 20px; /* Compact card padding. */
+  --space-6: 24px; /* Card padding, gap between cards. */
+  --space-8: 32px; /* Page gutter on desktop, gap between groups. */
+  --space-10: 40px; /* Between a section head and its body. */
+  --space-12: 48px; /* Between sections in an app screen. */
+  --space-16: 64px; /* Between sections on a narrow landing page. */
+  --space-24: 96px; /* Between landing sections; nav to hero. */
+  --space-32: 128px; /* The largest landing gap. */
+  --radius: 10px; /* shadcn base radius. Same value as `radius-md`, so a shadcn project that reads `--radius` lands on Detent's control corner. */
+  --radius-xs: 4px; /* The floor: checkmarks, keycaps, the smallest nested corner. */
+  --radius-sm: 6px; /* Badges, the cap inside the Tabs well (10 minus 4 padding), checkbox. */
+  --radius-md: 10px; /* Controls: buttons, fields, the Tabs well, toasts, dock keys. */
+  --radius-lg: 14px; /* Cards. */
+  --radius-xl: 18px; /* Panels, dialogs, the dock (14 plus 4 padding). */
+  --radius-full: 999px; /* Switch track and thumb, loader dots, the live dot. Never buttons, never cards. */
+  --travel-sm: 2px; /* Small keys: checkbox, switch thumb, small buttons, the Tabs cap. */
+  --travel-md: 3px; /* Default buttons, dock keys, interactive cards. */
+  --travel-lg: 4px; /* Large buttons. */
+  --control-sm: 32px; /* Dense app chrome and toolbars. */
+  --control-md: 40px; /* Default buttons and fields. */
+  --control-lg: 48px; /* Marketing pages and touch-first screens. */
+  --font-display: Geist, "Geist Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: Geist, "Geist Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-hero: 600 72px/76px var(--font-display); /* One per page: the landing headline, the line KineticText sets. */
+  --text-display: 600 56px/60px var(--font-display); /* Section openers on marketing pages. */
+  --text-headline: 600 40px/44px var(--font-display); /* Section heads; page titles on wide app screens. */
+  --text-title: 600 28px/34px var(--font-display); /* Page titles in apps, dialog titles. */
+  --text-subtitle: 600 22px/28px var(--font-display); /* Card titles and sub-sections. The smallest heading size. */
+  --text-lead: 400 18px/28px var(--font-body); /* The one sentence under a hero or section head, in `foreground-soft`. */
+  --text-body: 400 16px/24px var(--font-body); /* Default text. Never smaller for running copy. */
+  --text-body-strong: 500 16px/24px var(--font-body); /* Inline emphasis and list titles. Weight, not italics. */
+  --text-label: 500 14px/20px var(--font-body); /* Field labels, button and tab labels, table heads. Sentence case, untracked. */
+  --text-small: 400 14px/20px var(--font-body); /* Hints, descriptions in dense UI, toast body. */
+  --text-caption: 400 12px/16px var(--font-body); /* Meta and badges, in `muted-foreground`. The floor: nothing is set smaller. */
+  --text-figure: 500 32px/36px var(--font-body); /* Stat figures and SlidingNumber. Tabular numerals. */
+  --text-code: 400 14px/20px var(--font-mono); /* Code and terminal commands only. */
+}
+.hero {
+  font-family: var(--font-display);
+  font-size: 72px;
+  line-height: 76px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.display {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 60px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.headline {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.subtitle {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.lead {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-strong {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.small {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+.figure {
+  font-family: var(--font-body);
+  font-size: 32px;
+  line-height: 36px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.code {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}

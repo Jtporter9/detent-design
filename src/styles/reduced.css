@@ -1,0 +1,8 @@
+@media (prefers-reduced-motion: reduce) {
+  .dt-field__control, .dt-list__bar, .dt-list__switch, .dt-list__switch > span, .dt-select__chevron, .dt-dialog[data-leaving], .dt-dialog[data-leaving]::backdrop, .dt-radio__cap, .dt-radio__dot, .dt-radios--cards .dt-radio__face, .dt-slider__cap, .dt-drop__cap, .dt-spot__lamp, .dt-acc__sign > span, .dt-table__sort .dt-icon, .dt-table tbody tr, [data-flip-id], .dt-accents__cap, .dt-iconkey { transition-duration: 0.01ms; }
+  .dt-pop, .dt-dialog[open], .dt-dialog::backdrop, .dt-drop__file, .dt-acc__inner, .dt-skel__bar { animation: none; }
+}
+/* A ring around a whole scroll area is for keyboards. Phones draw it after typing, so it goes where there is no mouse. */
+@media not all and (hover: hover) and (pointer: fine) {
+  .dt-chat__log:focus-visible, .dt-table-wrap:focus-visible, .dt-chart__table:focus-visible, .dt-price__compare:focus-visible { outline: none; }
+}

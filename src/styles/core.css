@@ -1,0 +1,286 @@
+/* Detent components. Every colour, size and radius is a token from tokens.css; the motion values below are the system's motion tokens (tokens.json has no motion family). */
+/* Lint notes (Hallmark sloplint, component scope, static and render tiers). This is a component stylesheet, not a Hallmark page build, so it carries no Hallmark stamp (gate 20).
+   waive 12: --dt-spring-pop overshoots 7% and is used for three arrivals only (a button released as done, the step landed on, kinetic words); never on hover or on a toggle.
+   waive 39b: sm 32px and md 40px are app-interface heights; .dt-btn::after stretches the hit target to 44px, and lg (48px) is the size for marketing pages and touch.
+   dismissed 72: the span it measures is an alternate button label parked outside the face and clipped by it; the visible label is centred in a 40px face.
+   answered 24b: two 3px icon offsets (.dt-field__msg .dt-icon, .dt-toast__icon) are optical nudges that sit a 14px icon on the text's x-height. */
+
+/* ---------- motion ---------- */
+:root {
+  /* durations */
+  --dt-dur-press: 90ms;   /* press, release, toggle, hover colour */
+  --dt-dur-pop: 150ms;    /* tooltips, menus, check wipe, message swap */
+  --dt-dur-move: 180ms;   /* panel swap, pointer follow */
+  --dt-dur-shift: 320ms;  /* large changes: sheets, layout */
+  --dt-dur-hero: 640ms;   /* the whole KineticText sequence, start to settle */
+  --dt-stagger: 36ms;
+  /* curves */
+  --dt-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --dt-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --dt-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  /* springs: each is a linear() trace of a real spring, so CSS, Motion and Reanimated share the numbers */
+/*SPRINGS*/
+}
+@supports not (transition-timing-function: linear(0, 1)) {
+  :root {
+    --dt-spring-snap: cubic-bezier(0.2, 0.9, 0.3, 1);
+    --dt-spring-glide: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --dt-spring-pop: cubic-bezier(0.2, 1.3, 0.4, 1);
+  }
+}
+
+/* ---------- base ---------- */
+html { overflow-x: clip; }
+body { margin: 0; overflow-x: clip; font-family: var(--font-body); font-size: 16px; line-height: 24px; background: var(--background); color: var(--foreground); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--primary); color: var(--primary-foreground); }
+.dt-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.dt-icon { display: block; width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.dt-icon--sm { width: 14px; height: 14px; stroke-width: 1.75; }
+
+/* preview scaffolding: the stage a card renders its component on */
+.dt-stage { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); padding: var(--space-8); box-sizing: border-box; }
+.dt-stage--stack { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; }
+.dt-stage--center { justify-content: center; }
+.dt-stage__note { margin: 0; font-size: 14px; line-height: 20px; color: var(--muted-foreground); }
+@media (max-width: 480px) { .dt-stage { padding: var(--space-4); } }
+.dt-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+
+/* shared keyframes */
+@keyframes dt-rise-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes dt-settle { from { transform: scale(var(--press-scale)); } }
+@keyframes dt-fade-in { from { opacity: 0; } }
+
+/* ---------- Button ---------- */
+.dt-btn { --dt-btn-fill: var(--secondary); --dt-btn-fill-hover: var(--accent); --dt-btn-fill-press: color-mix(in oklab, var(--accent), var(--foreground) 6%); --dt-btn-ink: var(--foreground); --dt-btn-line: var(--input); --dt-btn-h: var(--control-md);
+  position: relative; display: inline-flex; vertical-align: top; box-sizing: border-box; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: none; cursor: pointer; border-radius: var(--radius-md); -webkit-tap-highlight-color: transparent; user-select: none; touch-action: manipulation; }
+/* small keys keep a 44px hit target without growing */
+.dt-btn::after, .dt-check::after, .dt-switch::after { content: ""; position: absolute; }
+.dt-btn::after { inset: min(0px, calc((var(--dt-btn-h) - 44px) / 2)) 0; }
+.dt-check::after, .dt-switch::after { inset: calc(var(--space-1) * -1); }
+.dt-btn__face { position: relative; display: grid; place-items: center; box-sizing: border-box; width: 100%; height: var(--dt-btn-h); padding: 0 var(--space-4); border: 1px solid var(--dt-btn-line); border-radius: var(--radius-md); background-color: var(--dt-btn-fill); color: var(--dt-btn-ink); font-family: var(--font-body); font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; overflow: clip; transition: transform var(--dt-spring-pop-dur) var(--dt-spring-pop), background-color var(--dt-dur-press) var(--dt-ease-out); }
+.dt-btn:hover .dt-btn__face { background-color: var(--dt-btn-fill-hover); }
+/* the press: a quick squeeze and a deeper tint, let go on the pop spring */
+.dt-btn:active:not(:disabled):not([aria-disabled="true"]):not([data-state="loading"]) .dt-btn__face { transform: scale(var(--press-scale)); background-color: var(--dt-btn-fill-press); transition: transform var(--dt-dur-press) var(--dt-ease-out), background-color var(--dt-dur-press) var(--dt-ease-out); }
+.dt-btn:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.dt-btn--primary { --dt-btn-fill: var(--primary); --dt-btn-fill-hover: color-mix(in oklab, var(--primary), var(--primary-foreground) 6%); --dt-btn-fill-press: color-mix(in oklab, var(--primary), var(--primary-foreground) 9%); --dt-btn-ink: var(--on-primary); --dt-btn-line: transparent; }
+.dt-btn--destructive { --dt-btn-fill: var(--destructive); --dt-btn-fill-hover: color-mix(in oklab, var(--destructive), var(--destructive-foreground) 4%); --dt-btn-fill-press: color-mix(in oklab, var(--destructive), var(--destructive-foreground) 7%); --dt-btn-ink: var(--on-destructive); --dt-btn-line: transparent; }
+.dt-btn--ghost { --dt-btn-fill: transparent; --dt-btn-line: transparent; }
+.dt-btn--sm { --dt-btn-h: var(--control-sm); }
+.dt-btn--sm .dt-btn__face { padding: 0 var(--space-3); font-size: 14px; }
+.dt-btn--lg { --dt-btn-h: var(--control-lg); }
+.dt-btn--lg .dt-btn__face { padding: 0 var(--space-5); font-size: 16px; }
+.dt-btn--block { display: flex; width: 100%; }
+.dt-btn:disabled, .dt-btn[aria-disabled="true"] { cursor: not-allowed; opacity: 0.5; }
+.dt-btn:disabled .dt-btn__face, .dt-btn[aria-disabled="true"] .dt-btn__face { background-color: var(--dt-btn-fill); }
+.dt-btn[data-state="loading"] .dt-btn__face { background-color: var(--dt-btn-fill); }
+.dt-btn[data-state="loading"] { cursor: progress; }
+/* done: one small pop as the label lands */
+.dt-btn[data-state="done"] .dt-btn__face { animation: dt-settle var(--dt-spring-pop-dur) var(--dt-spring-pop) backwards; }
+.dt-btn__labels { display: grid; }
+.dt-btn__label { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); transition: transform var(--dt-spring-glide-dur) var(--dt-spring-glide); }
+/* alternates wait outside the face, which clips them: nothing is hidden by opacity */
+.dt-btn__label[data-pos="below"] { transform: translateY(220%); }
+.dt-btn__label[data-pos="above"] { transform: translateY(-220%); }
+
+/* ---------- Tabs ---------- */
+.dt-tabs { display: grid; gap: var(--space-4); }
+.dt-tabs__list { position: relative; display: inline-flex; justify-self: start; max-width: 100%; box-sizing: border-box; padding: var(--space-1); gap: var(--space-1); border-radius: var(--radius-md); background: var(--muted); }
+.dt-tabs__cap { position: absolute; left: 0; top: 0; box-sizing: border-box; border-radius: var(--radius-sm); pointer-events: none; }
+.dt-tabs__cap::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-sm); background: var(--card); border: 1px solid var(--input); box-sizing: border-box; }
+.dt-tabs__cap[data-moving] { transition: transform var(--dt-spring-snap-dur) var(--dt-spring-snap); }
+.dt-tabs__tab { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: var(--space-2); height: var(--control-sm); margin: 0; padding: 0 var(--space-3); border: 0; border-radius: var(--radius-sm); background: none; color: var(--foreground-soft); font-family: var(--font-body); font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: color var(--dt-dur-press) var(--dt-ease-out), transform var(--dt-dur-press) var(--dt-ease-out); -webkit-tap-highlight-color: transparent; }
+.dt-tabs__tab:hover, .dt-tabs__tab[aria-selected="true"] { color: var(--foreground); }
+.dt-tabs__tab:active { transform: scale(var(--press-scale)); }
+.dt-tabs__tab:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
+.dt-tabs__tab:disabled { opacity: 0.5; cursor: not-allowed; }
+.dt-tabs__panel { animation: dt-rise-in var(--dt-dur-move) var(--dt-ease-out) backwards; }
+.dt-tabs__panel:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; border-radius: var(--radius-xs); }
+
+/* ---------- Switch ---------- */
+.dt-switch { position: relative; display: inline-flex; flex: none; box-sizing: border-box; width: 48px; height: 28px; margin: 0; padding: 0; border: 1px solid var(--input); border-radius: var(--radius-full); background-color: var(--muted); cursor: pointer; transition: background-color var(--dt-dur-move) var(--dt-ease-out), border-color var(--dt-dur-move) var(--dt-ease-out); -webkit-tap-highlight-color: transparent; }
+.dt-switch[aria-checked="true"] { background-color: var(--primary); border-color: var(--primary-edge); }
+.dt-switch:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.dt-switch__thumb { position: absolute; left: 2px; top: 2px; width: 22px; height: 22px; transition: transform var(--dt-spring-snap-dur) var(--dt-spring-snap); }
+.dt-switch[aria-checked="true"] .dt-switch__thumb { transform: translateX(20px); }
+.dt-switch__cap { position: absolute; inset: 0; box-sizing: border-box; border: 1px solid var(--input); border-radius: var(--radius-full); background: var(--card); transition: transform var(--dt-spring-pop-dur) var(--dt-spring-pop), border-color var(--dt-dur-move) var(--dt-ease-out); }
+.dt-switch[aria-checked="true"] .dt-switch__cap { background-color: var(--on-primary); border-color: transparent; }
+.dt-switch:active:not(:disabled) .dt-switch__cap { transform: scale(var(--press-scale-sm)); }
+.dt-switch:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* a control with its text: Switch and Checkbox share it */
+.dt-choice { display: inline-flex; align-items: flex-start; gap: var(--space-3); min-height: 28px; font-size: 16px; line-height: 24px; color: var(--foreground); cursor: pointer; }
+.dt-choice__text { display: grid; gap: 2px; padding-top: 2px; }
+.dt-choice__hint { font-size: 14px; line-height: 20px; color: var(--foreground-soft); }
+.dt-choice[data-disabled] { cursor: not-allowed; }
+/* the label fades, the hint does not: it says why this is off */
+.dt-choice[data-disabled] .dt-choice__text { color: color-mix(in oklab, currentColor 60%, transparent); }
+.dt-choice[data-disabled] .dt-choice__hint { color: var(--foreground-soft); }
+
+/* ---------- Checkbox ---------- */
+.dt-check { position: relative; display: inline-flex; flex: none; box-sizing: border-box; width: 22px; height: 22px; margin: 2px 0 0; padding: 0; border: 0; border-radius: var(--radius-sm); background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.dt-check__cap { position: relative; display: grid; place-items: center; box-sizing: border-box; width: 22px; height: 22px; border: 1px solid var(--input); border-radius: var(--radius-sm); background-color: var(--card); color: var(--foreground); overflow: clip; transition: transform var(--dt-spring-pop-dur) var(--dt-spring-pop), background-color var(--dt-dur-pop) var(--dt-ease-out), border-color var(--dt-dur-pop) var(--dt-ease-out); }
+.dt-check:active:not(:disabled) .dt-check__cap { transform: scale(var(--press-scale-sm)); }
+.dt-check:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.dt-check[aria-checked="true"] .dt-check__cap, .dt-check[aria-checked="mixed"] .dt-check__cap { background-color: var(--primary); border-color: var(--primary-edge); color: var(--on-primary); }
+/* the check is wiped in by two opposing transforms, so nothing but transform moves */
+.dt-wipe { display: block; overflow: clip; transform: translateX(-101%); transition: transform var(--dt-dur-pop) var(--dt-ease-out); }
+.dt-wipe__in { display: block; transform: translateX(101%); transition: transform var(--dt-dur-pop) var(--dt-ease-out); }
+[data-wipe="in"] > .dt-wipe, [data-wipe="in"] > .dt-wipe > .dt-wipe__in { transform: none; }
+.dt-check:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- Field ---------- */
+.dt-field { display: grid; gap: var(--space-2); min-width: 0; }
+.dt-field__label { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--foreground); }
+.dt-field__control { box-sizing: border-box; width: 100%; height: var(--control-md); margin: 0; padding: 0 var(--space-3); border: 1px solid var(--input); border-radius: var(--radius-md); background-color: var(--card); color: var(--foreground); caret-color: var(--foreground); font-family: var(--font-body); font-size: 16px; line-height: 24px; transition: border-color var(--dt-dur-press) var(--dt-ease-out), background-color var(--dt-dur-press) var(--dt-ease-out); }
+textarea.dt-field__control { height: auto; min-height: 96px; padding: var(--space-2) var(--space-3); resize: vertical; }
+.dt-field__control::placeholder { color: var(--muted-foreground); opacity: 1; }
+.dt-field__control:hover { border-color: var(--foreground-soft); }
+.dt-field__control:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; border-color: var(--foreground); }
+.dt-field__control[aria-invalid="true"] { border-color: var(--destructive-ink); }
+.dt-field__control:disabled { opacity: 0.6; cursor: not-allowed; background-color: var(--muted); }
+.dt-field__msg { display: flex; align-items: flex-start; gap: var(--space-2); min-height: 20px; margin: 0; font-size: 14px; line-height: 20px; color: var(--foreground-soft); animation: dt-rise-in var(--dt-dur-pop) var(--dt-ease-out) backwards; }
+.dt-field__msg .dt-icon { margin-top: 3px; }
+.dt-field__msg[data-tone="error"] { color: var(--destructive-ink); }
+
+/* ---------- Card ---------- */
+.dt-card { --dt-lean-x: 0px; --dt-lift: 0px; position: relative; display: block; box-sizing: border-box; margin: 0; padding: 0; border: 0; border-radius: var(--radius-lg); background: none; color: inherit; font: inherit; text-align: start; text-decoration: none; }
+.dt-card__face { position: relative; display: block; box-sizing: border-box; height: 100%; padding: var(--space-6); border: 1px solid var(--border); border-radius: var(--radius-lg); background-color: var(--card); color: var(--card-foreground); box-shadow: var(--shadow-sm); }
+.dt-card__title { display: block; margin: 0; font-family: var(--font-display); font-size: 22px; line-height: 28px; font-weight: 600; color: var(--foreground); overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+.dt-card__text { display: block; margin: var(--space-2) 0 0; font-size: 16px; line-height: 24px; color: var(--foreground-soft); }
+.dt-card__meta { display: block; margin: var(--space-4) 0 0; font-size: 14px; line-height: 20px; color: var(--muted-foreground); }
+/* interactive: the face lifts a little and leans toward the pointer */
+.dt-card[data-interactive] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.dt-card[data-interactive] .dt-card__face { transform: translate(var(--dt-lean-x), var(--dt-lift)); transition: transform var(--dt-dur-move) var(--dt-ease-out), border-color var(--dt-dur-press) var(--dt-ease-out); }
+.dt-card[data-interactive]:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+.dt-card[data-interactive]:focus-visible, .dt-card[data-interactive][data-hover] { --dt-lift: -2px; }
+.dt-card[data-interactive]:focus-visible .dt-card__face, .dt-card[data-interactive][data-hover] .dt-card__face { border-color: var(--input); }
+.dt-card[data-interactive]:active { --dt-lift: 0px; --dt-lean-x: 0px; }
+.dt-card[data-interactive]:active .dt-card__face { transition-duration: var(--dt-dur-press); }
+
+/* ---------- Badge ---------- */
+.dt-badge { display: inline-flex; align-items: center; gap: var(--space-2); box-sizing: border-box; height: 24px; padding: 0 var(--space-2); border-radius: var(--radius-sm); background-color: var(--muted); color: var(--foreground-soft); font-family: var(--font-body); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap; vertical-align: middle; }
+.dt-badge--primary { background-color: var(--primary); color: var(--on-primary); }
+.dt-badge--success { background-color: var(--success-soft); color: var(--success); }
+.dt-badge--warning { background-color: var(--warning-soft); color: var(--warning); }
+.dt-badge--destructive { background-color: var(--destructive-soft); color: var(--destructive-ink); }
+.dt-badge--outline { background-color: transparent; color: var(--foreground-soft); box-shadow: inset 0 0 0 1px var(--input); }
+.dt-badge__live { position: relative; width: 6px; height: 6px; border-radius: var(--radius-full); background: currentColor; }
+.dt-badge__live::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-full); background: currentColor; opacity: 0; animation: dt-ping 1.6s var(--dt-ease-out) infinite; }
+@keyframes dt-ping { 0% { opacity: 0.5; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(2.6); } }
+
+/* ---------- SlidingNumber ---------- */
+.dt-num { position: relative; display: inline-flex; align-items: flex-end; font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum" 1, "lnum" 1; white-space: nowrap; vertical-align: bottom; }
+.dt-num__col { display: inline-block; height: 1.15em; line-height: 1.15em; overflow: clip; }
+.dt-num__strip { display: flex; flex-direction: column; transform: translateY(calc(var(--dt-digit, 0) * -10%)); transition: transform var(--dt-spring-glide-dur) var(--dt-spring-glide); }
+.dt-num__strip > span { display: block; height: 1.15em; text-align: center; }
+.dt-num__sym { display: inline-block; height: 1.15em; line-height: 1.15em; }
+.dt-num__col[data-new] { animation: dt-fade-in var(--dt-dur-move) var(--dt-ease-out) backwards; }
+
+/* ---------- Toast ---------- */
+.dt-toaster { position: fixed; z-index: 60; right: var(--space-6); bottom: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2); width: min(360px, calc(100% - var(--space-8))); margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.dt-toaster--inline { position: static; width: min(360px, 100%); }
+.dt-toast { pointer-events: auto; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: var(--space-3); box-sizing: border-box; padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); border-radius: var(--radius-md); background-color: var(--inverse); color: var(--inverse-foreground); box-shadow: var(--shadow-float); animation: dt-toast-in var(--dt-spring-glide-dur) var(--dt-spring-glide) backwards; }
+@keyframes dt-toast-in { from { opacity: 0; transform: translateY(12px) scale(0.97); } }
+.dt-toast[data-leaving] { opacity: 0; transform: translateX(16px); transition: opacity var(--dt-dur-pop) var(--dt-ease-in), transform var(--dt-dur-pop) var(--dt-ease-in); }
+.dt-toast[data-flip] { transition: transform var(--dt-spring-glide-dur) var(--dt-spring-glide); }
+.dt-toast__icon { margin-top: 3px; }
+.dt-toast__title { margin: 0; font-size: 16px; line-height: 24px; font-weight: 500; }
+.dt-toast__text { margin: 0; font-size: 14px; line-height: 20px; }
+.dt-toast__close { display: grid; place-items: center; width: 28px; height: 28px; margin: -2px 0 0; padding: 0; border: 0; border-radius: var(--radius-sm); background-color: transparent; color: inherit; cursor: pointer; transition: background-color var(--dt-dur-press) var(--dt-ease-out), transform var(--dt-dur-press) var(--dt-ease-out); }
+.dt-toast__close:hover { background-color: color-mix(in oklab, var(--inverse-foreground) 14%, transparent); }
+.dt-toast__close:active { transform: scale(0.94); }
+.dt-toast__close:focus-visible { outline: 2px solid var(--inverse-foreground); outline-offset: 1px; }
+
+/* ---------- Progress and Stepper ---------- */
+.dt-progress { display: grid; gap: var(--space-2); min-width: 0; }
+.dt-progress__head { display: flex; justify-content: space-between; gap: var(--space-3); font-size: 14px; line-height: 20px; font-weight: 500; color: var(--foreground); }
+.dt-progress__value { color: var(--foreground-soft); font-weight: 400; }
+.dt-progress__rail { position: relative; height: 8px; border-radius: var(--radius-full); background: var(--muted); box-shadow: inset 0 0 0 1px var(--input); overflow: clip; }
+.dt-progress__fill { position: absolute; inset: 0; border-radius: var(--radius-full); background: var(--primary); box-shadow: inset 0 0 0 1px var(--primary-edge); transform-origin: 0 50%; transform: translateX(calc((var(--dt-progress, 0) - 1) * 100%)); transition: transform var(--dt-spring-glide-dur) var(--dt-spring-glide); }
+[dir="rtl"] .dt-progress__fill { transform: translateX(calc((1 - var(--dt-progress, 0)) * 100%)); }
+
+.dt-steps { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
+.dt-steps__rail { position: absolute; top: 13px; height: 2px; left: calc(50% / var(--dt-steps)); right: calc(50% / var(--dt-steps)); background: var(--input); overflow: clip; }
+.dt-steps__fill { position: absolute; inset: 0; background: var(--primary-edge); transform-origin: 0 50%; transform: scaleX(var(--dt-progress, 0)); transition: transform var(--dt-spring-glide-dur) var(--dt-spring-glide); }
+.dt-steps__item { position: relative; display: grid; justify-items: center; }
+.dt-step { display: grid; justify-items: center; gap: var(--space-2); max-width: 100%; margin: 0; padding: 0 var(--space-2); border: 0; border-radius: var(--radius-sm); background: none; color: var(--muted-foreground); font-family: var(--font-body); font-size: 14px; line-height: 20px; font-weight: 500; text-align: center; }
+button.dt-step { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button.dt-step:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.dt-step__mark { position: relative; width: 28px; height: 28px; }
+.dt-step__cap { position: absolute; inset: 0; display: grid; place-items: center; box-sizing: border-box; border: 1px solid var(--input); border-radius: var(--radius-sm); background-color: var(--background); color: var(--muted-foreground); font-size: 14px; line-height: 1; font-weight: 500; font-variant-numeric: tabular-nums; overflow: clip; transition: transform var(--dt-spring-pop-dur) var(--dt-spring-pop), background-color var(--dt-dur-pop) var(--dt-ease-out), border-color var(--dt-dur-pop) var(--dt-ease-out), color var(--dt-dur-pop) var(--dt-ease-out); }
+.dt-step__cap > * { grid-area: 1 / 1; }
+.dt-step__n { transition: opacity var(--dt-dur-pop) var(--dt-ease-out); }
+.dt-step[data-state="done"] .dt-step__n { opacity: 0; }
+.dt-step[data-state="done"], .dt-step[data-state="current"] { color: var(--foreground); }
+.dt-step[data-state="done"] .dt-step__cap { background-color: var(--primary); border-color: var(--primary-edge); color: var(--on-primary); }
+/* the current step is outlined and lands with one small pop */
+.dt-step[data-state="current"] .dt-step__cap { animation: dt-step-in var(--dt-spring-pop-dur) var(--dt-spring-pop) backwards; background-color: var(--card); box-shadow: inset 0 0 0 1px var(--foreground); border-color: var(--foreground); color: var(--foreground); }
+@keyframes dt-step-in { from { transform: scale(var(--press-scale-sm)); } }
+button.dt-step:active .dt-step__cap { transform: scale(var(--press-scale-sm)); transition-duration: var(--dt-dur-press); }
+.dt-step__hint { display: block; font-weight: 400; color: var(--muted-foreground); }
+
+/* ---------- Loader ---------- */
+.dt-loader { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--foreground); font-size: 14px; line-height: 20px; vertical-align: middle; }
+.dt-loader__matrix { display: grid; grid-template-columns: repeat(3, 4px); gap: 2px; }
+.dt-loader--lg .dt-loader__matrix { grid-template-columns: repeat(3, 8px); gap: var(--space-1); }
+.dt-loader__dot { width: 4px; height: 4px; border-radius: var(--radius-full); background: currentColor; opacity: 0.22; }
+.dt-loader--lg .dt-loader__dot { width: 8px; height: 8px; }
+/* resting pattern, shown when motion is reduced: the diagonal */
+.dt-loader__dot:nth-child(1), .dt-loader__dot:nth-child(5), .dt-loader__dot:nth-child(9) { opacity: 1; }
+.dt-loader__dot[data-step] { animation: dt-dot 1.2s linear infinite; animation-delay: calc(var(--dt-step) * 0.15s - 1.2s); }
+@keyframes dt-dot { 0% { opacity: 1; } 45%, 100% { opacity: 0.22; } }
+.dt-loader__keys { display: inline-flex; gap: 3px; padding-top: 3px; }
+.dt-loader__key { position: relative; width: 8px; height: 8px; }
+.dt-loader--lg .dt-loader__key { width: 14px; height: 14px; }
+.dt-loader__key::after { content: ""; position: absolute; inset: 0; border-radius: 3px; background: currentColor; animation: dt-key 0.9s var(--dt-ease-standard) infinite; animation-delay: calc(var(--dt-step) * 0.15s - 0.9s); }
+.dt-loader__key:nth-child(2)::after { transform: translateY(-3px); }
+@keyframes dt-key { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-3px); } }
+
+/* ---------- Dock ---------- */
+.dt-dock { display: inline-flex; max-width: 100%; overflow-x: auto; scrollbar-width: none; box-sizing: border-box; padding: var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-xl); background-color: var(--card); box-shadow: var(--shadow-float); }
+.dt-dock__list { display: flex; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+.dt-dock__key { --dt-rise: 0px; position: relative; display: block; box-sizing: border-box; min-width: 64px; margin: 0; padding: 0; border: 0; border-radius: var(--radius-md); background: none; color: var(--foreground-soft); font: inherit; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+@media (max-width: 480px) { .dt-dock__key { min-width: 56px; } }
+.dt-dock__face { position: relative; display: grid; justify-items: center; gap: 2px; box-sizing: border-box; padding: var(--space-2) var(--space-1); border: 1px solid var(--input); border-radius: var(--radius-md); background-color: var(--secondary); font-family: var(--font-body); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap; transform: translateY(var(--dt-rise)); transition: transform var(--dt-spring-snap-dur) var(--dt-spring-snap), background-color var(--dt-dur-press) var(--dt-ease-out), color var(--dt-dur-press) var(--dt-ease-out); }
+.dt-dock[data-tracking] .dt-dock__face { transition: transform var(--dt-dur-press) var(--dt-ease-out), background-color var(--dt-dur-press) var(--dt-ease-out), color var(--dt-dur-press) var(--dt-ease-out); }
+.dt-dock__key:hover, .dt-dock__key:focus-visible { color: var(--foreground); }
+.dt-dock__key:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; --dt-rise: -4px; }
+.dt-dock__key:active .dt-dock__face { transform: translateY(var(--dt-rise)) scale(var(--press-scale)); transition-duration: var(--dt-dur-press); }
+/* the current page is filled and outlined, and stays put */
+.dt-dock__key[aria-current="page"] { color: var(--foreground); }
+.dt-dock__key[aria-current="page"] .dt-dock__face { transform: none; background-color: var(--accent); border-color: var(--foreground); }
+
+/* ---------- KineticText ---------- */
+.dt-kinetic { margin: 0; font-family: var(--font-display); font-weight: 600; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+.dt-kinetic__word { display: inline-block; white-space: pre; }
+.dt-kinetic[data-play] .dt-kinetic__word { animation: dt-land var(--dt-spring-pop-dur) var(--dt-spring-pop) backwards; animation-delay: calc(var(--dt-i) * var(--dt-kinetic-stagger, var(--dt-stagger))); }
+@keyframes dt-land { from { opacity: 0; transform: translateY(0.32em); } }
+.dt-swap { display: inline-grid; vertical-align: bottom; overflow: clip; }
+.dt-swap__word { grid-area: 1 / 1; white-space: nowrap; transition: transform var(--dt-spring-glide-dur) var(--dt-spring-glide); }
+/* only the word leaving and the word arriving move; the rest jump to their side unseen */
+.dt-swap__word[data-idle] { transition: none; }
+.dt-swap__word[data-pos="below"] { transform: translateY(105%); }
+.dt-swap__word[data-pos="above"] { transform: translateY(-105%); }
+
+/* ---------- Flow ---------- */
+.dt-flow-wrap { min-width: 0; }
+.dt-flow { display: block; width: 100%; max-width: 720px; height: auto; font-family: var(--font-body); }
+.dt-flow__line { fill: none; stroke: var(--input); stroke-width: 1.5; }
+.dt-flow__line[data-on] { stroke: var(--foreground); }
+.dt-flow__chip { fill: var(--card); stroke: var(--input); stroke-width: 1; }
+.dt-flow__chip[data-on] { stroke: var(--foreground); }
+.dt-flow__node { fill: var(--card); stroke: var(--foreground); stroke-width: 1.5; }
+.dt-flow__text { fill: var(--foreground); font-size: 14px; font-weight: 500; }
+.dt-flow__text--soft { fill: var(--foreground-soft); font-weight: 400; }
+.dt-flow__cell { fill: var(--input); opacity: 0.45; transition: opacity var(--dt-dur-move) var(--dt-ease-out), fill var(--dt-dur-move) var(--dt-ease-out); }
+.dt-flow__cell[data-on] { fill: var(--primary-ink); opacity: 1; }
+.dt-flow__pulse { fill: var(--primary-ink); }
+.dt-flow__check { fill: none; stroke: var(--foreground); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity var(--dt-dur-pop) var(--dt-ease-out); }
+.dt-flow__check[data-on] { opacity: 1; }
+
+/* ---------- reduced motion: things sit where they end up ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .dt-btn__face, .dt-btn__label, .dt-tabs__cap[data-moving], .dt-tabs__tab, .dt-switch, .dt-switch__thumb, .dt-switch__cap, .dt-check__cap, .dt-wipe, .dt-wipe__in, .dt-card[data-interactive] .dt-card__face, .dt-num__strip, .dt-toast[data-leaving], .dt-toast[data-flip], .dt-toast__close, .dt-progress__fill, .dt-steps__fill, .dt-step__cap, .dt-dock__face, .dt-swap__word, .dt-flow__cell { transition-duration: 0.01ms; }
+  .dt-btn[data-state="done"] .dt-btn__face, .dt-step[data-state="current"] .dt-step__cap, .dt-tabs__panel, .dt-field__msg, .dt-toast, .dt-num__col[data-new], .dt-kinetic[data-play] .dt-kinetic__word, .dt-badge__live::after, .dt-loader__dot[data-step], .dt-loader__key::after { animation: none; }
+  .dt-card[data-interactive] { --dt-lean-x: 0px; }
+}
