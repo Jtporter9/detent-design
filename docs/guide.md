@@ -348,8 +348,9 @@ The colour and radius tokens use shadcn's variable names, so an existing shadcn 
 
 Facts, not legal advice.
 
+- Detent is under the MIT license, Copyright Pixel Peak Labs LLC. Clients may use, change and sell what is built with it, as long as the licence text stays with the code.
 - Every style, icon, figure and motion in Detent was made for it. No code, asset or exact visual design was copied from the libraries studied, so Detent carries none of their licence terms.
-- Menu, Select, Combobox, Calendar and DatePicker get their keyboard, touch and screen reader behaviour from React Aria, by Adobe, under the Apache License 2.0. It is free for client work and resale. Keep the licence notice with what you ship: most bundlers write it to a `LICENSE.txt` beside the build. Every other component uses no library but React.
+- Menu, Select, Combobox, Calendar and DatePicker get their keyboard, touch and screen reader behaviour from React Aria, by Adobe, under the Apache License 2.0. It is free for client work and resale. Ship `THIRD-PARTY.md` from the package with the site or its source: it holds every notice. Every other component uses no library but React.
 - If you later install their components into a client project, that project takes on their licences: shadcn/ui, Uiverse and Vengeance UI are MIT. Animate UI is MIT with the Commons Clause, which means its code may not be resold as a product. Forge UI's Pro blocks and Uilora's paid components are licensed purchases with their own terms.
 - Geist, by Vercel, is served by Google Fonts under the SIL Open Font License. React is MIT.
 

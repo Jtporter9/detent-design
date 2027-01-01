@@ -15,7 +15,7 @@
     "by": "Tanner",
     "at": "2027-01-01T12:00:00Z",
     "via": "Claude",
-    "note": "0.9.0: React Aria behaviour in Menu, Select, Combobox and DatePicker, two text sizes, high contrast, full patterns"
+    "note": "0.9.1: MIT license and a list of sources"
   },
   "layout": "files",
   "libraries": [

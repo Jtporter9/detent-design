@@ -12,10 +12,10 @@ Until it is on a registry, install a release file. Put it in the project so ever
 
 ```bash
 # in this repo
-npm pack                       # makes pixelpeaklabs-detent-0.9.0.tgz
+npm pack                       # makes pixelpeaklabs-detent-0.9.1.tgz
 # in the project
-mkdir -p vendor && cp ../detent/pixelpeaklabs-detent-0.9.0.tgz vendor/
-npm install ./vendor/pixelpeaklabs-detent-0.9.0.tgz @fontsource/geist-sans
+mkdir -p vendor && cp ../detent/pixelpeaklabs-detent-0.9.1.tgz vendor/
+npm install ./vendor/pixelpeaklabs-detent-0.9.1.tgz @fontsource/geist-sans
 ```
 
 ```tsx
@@ -74,3 +74,7 @@ REACT=19 npm run test:only
 3. **Versions mean something.** Patch: a fix nobody has to act on. Minor: something new. Major: a removed prop, a renamed token, or a change a project must make by hand. Before 1.0, a minor may break; the changelog says so.
 4. **Every change adds a line to the changelog,** written for the person updating a project.
 5. **1.0 waits for** two live projects and a full [screen reader table](docs/screen-readers.md).
+
+## License
+
+MIT. Sources and the licenses of what Detent uses are in `THIRD-PARTY.md`.

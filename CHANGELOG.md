@@ -2,6 +2,13 @@
 
 Written for the person updating a project. "Do this" means you have to act.
 
+## 0.9.1 (2027-01-01)
+
+No component changed.
+
+- Detent is under the MIT license.
+- `THIRD-PARTY.md` lists what it uses, with the license texts, and where ideas came from.
+
 ## 0.9.0 (2027-01-01)
 
 The first numbered version. Detent is now a package.

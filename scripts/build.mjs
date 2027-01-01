@@ -41,7 +41,7 @@ write('dist/css.mjs', read('scripts/css-cli.mjs')); fs.chmodSync(at('dist/css.mj
 const shim = { name: 'page-react', setup(b) { const g = { react: 'window.React', 'react-dom': 'window.ReactDOM' }; b.onResolve({ filter: /^react(-dom)?$/ }, (a) => ({ path: a.path, namespace: 'page' })); b.onLoad({ filter: /.*/, namespace: 'page' }, (a) => ({ contents: `module.exports = ${g[a.path]}` })); } };
 const out = await esbuild.build({ entryPoints: [at('src/global.js')], bundle: true, write: false, format: 'iife', target: 'es2020', charset: 'utf8', legalComments: 'none', minifySyntax: true, minifyWhitespace: true, define: { 'process.env.NODE_ENV': '"production"' }, plugins: [shim] });
 const readmes = fs.readdirSync(at('docs/components')).map((f) => f.replace('.md', '')).sort();
-const js = `/* @ds-bundle: ${JSON.stringify({ format: 4, namespace: 'Detent', components: readmes.filter((n) => entry[n]).map((name) => ({ name })) })} */\n/* Detent ${pkg.version}. Contains React Aria and React Stately, Copyright Adobe, Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0 */\n${out.outputFiles[0].text}`;
+const js = `/* @ds-bundle: ${JSON.stringify({ format: 4, namespace: 'Detent', components: readmes.filter((n) => entry[n]).map((name) => ({ name })) })} */\n/* Detent ${pkg.version}. MIT License, Copyright Pixel Peak Labs LLC. Contains React Aria and React Stately, Copyright Adobe, Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0 */\n${out.outputFiles[0].text}`;
 if (/<\/script|<!--/i.test(js)) throw new Error('bundle contains a forbidden sequence');
 write('artifact/project/components/bundle.js', js);
 
