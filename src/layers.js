@@ -7,7 +7,7 @@ const h = React.createElement;
 // Second set: overlays, choices, data, navigation, colour
 // ====================================================================================
 
-export const HUES = ['navy', 'cobalt', 'slate', 'teal', 'pine', 'olive', 'ochre', 'clay', 'mulberry', 'graphite'];
+export const HUES = ['navy', 'cobalt', 'slate', 'teal', 'pine', 'olive', 'ochre', 'clay', 'mulberry', 'crimson', 'graphite'];
 export const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 export const mod = (n, m) => ((n % m) + m) % m;
 

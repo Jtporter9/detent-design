@@ -18,7 +18,7 @@ The Pixel Peak Labs design system: 73 React components, tokens, motion and four 
 Detent is not on npm yet, so install the release file from the site:
 
 ```bash
-npm install https://design.jtporter.dev/detent/releases/detent-0.9.3.tgz @fontsource/geist-sans
+npm install https://design.jtporter.dev/detent/releases/detent-0.10.0.tgz @fontsource/geist-sans
 ```
 
 ```tsx
@@ -30,7 +30,7 @@ import '@pixelpeaklabs/detent/styles.css';
 import { Button } from '@pixelpeaklabs/detent';
 ```
 
-Set the theme on the page: `<html data-theme="light">`, or `dark`, `cobalt-light`, `cobalt-dark`, `pine-light`, `pine-dark`, `mulberry-light`, `mulberry-dark`.
+Set the theme on the page: `<html data-theme="light">`, or `dark`, `cobalt-light`, `cobalt-dark`, `pine-light`, `pine-dark`, `mulberry-light`, `mulberry-dark`, `ochre-light`, `ochre-dark`, `crimson-light`, `crimson-dark`.
 
 Scripts shrink by themselves: a bundler keeps only what you import. For styles, write a file with only the parts you use, and import that in place of `styles.css`:
 

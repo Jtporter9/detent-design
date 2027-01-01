@@ -15,11 +15,11 @@ const DARK = '#1b1a17', PALE = '#fffdf9';
 const HUES = {
   navy: [256, [0.36, 0.07], [0.5, 0.075]], cobalt: [258, [0.48, 0.115], [0.54, 0.115]], slate: [245, [0.47, 0.032], [0.53, 0.034]],
   teal: [196, [0.45, 0.058], [0.52, 0.062]], pine: [162, [0.4, 0.055], [0.51, 0.065]], olive: [116, [0.46, 0.06], [0.53, 0.062]],
-  ochre: [78, [0.73, 0.1], [0.76, 0.095]], clay: [42, [0.5, 0.085], [0.54, 0.088]], mulberry: [352, [0.42, 0.085], [0.51, 0.09]], graphite: [85, [0.36, 0.008], [0.86, 0.01]],
+  ochre: [78, [0.73, 0.1], [0.76, 0.095]], clay: [42, [0.5, 0.085], [0.54, 0.088]], mulberry: [352, [0.42, 0.085], [0.51, 0.09]], crimson: [21, [0.46, 0.155], [0.54, 0.15]], graphite: [85, [0.36, 0.008], [0.86, 0.01]],
 };
 const STATUS = { destructive: [26, [0.49, 0.135], [0.54, 0.14]], success: [176, [0.44, 0.065], [0.55, 0.07]], warning: [62, [0.48, 0.09], [0.6, 0.09]] };
 const DEFAULT = 'navy';
-const TINT = { cobalt: [255, 0.9], pine: [150, 0.9], mulberry: [350, 0.8] };
+const TINT = { cobalt: [255, 0.9], pine: [150, 0.9], mulberry: [350, 0.8], ochre: [78, 1.3], crimson: [20, 0.9] };
 const NEUTRAL = ['background', 'card', 'popover', 'muted', 'accent', 'secondary', 'inverse', 'foreground', 'foreground-soft', 'muted-foreground', 'inverse-foreground', 'input', 'edge', 'ring', 'primary-foreground'];
 const tint = (hex, [H, k]) => { const [L, a, b] = hexToLab(hex); return lch(L, Math.max(Math.hypot(a, b), 0.004) * k, H); };
 const neutrals = {}; // palette -> name -> [light, dark]
@@ -45,7 +45,8 @@ const solve = ([H, ...modes]) => {
 };
 // A hue that still passes on every surface keeps the value people already ship. Only a miss is solved again.
 const PREV = require('./hues.prev.json'); const moved = [];
-const settle = (name, v) => { const s = solve(v), old = PREV[name]; const out = { ...s, ...JSON.parse(JSON.stringify(old)) };
+const settle = (name, v) => { const s = solve(v), old = PREV[name]; if (!old) return s; // new since 0.9
+  const out = { ...s, ...JSON.parse(JSON.stringify(old)) };
   [0, 1].forEach((m) => { const surf = grounds(m);
     if (out.ink && ![...surf, out.soft[m]].every((g) => ratio(out.ink[m], g) >= 4.5)) { moved.push([name, 'ink', m, out.ink[m], s.ink[m]]); out.ink[m] = s.ink[m]; }
     if (old.edge && !surf.every((g) => ratio(out.edge[m], g) >= 3)) { moved.push([name, 'edge', m, out.edge[m], s.edge[m]]); out.edge[m] = s.edge[m]; } });

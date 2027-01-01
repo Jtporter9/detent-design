@@ -187,7 +187,7 @@ export declare const motion: {
 };
 export declare function useReducedMotion(): boolean;
 
-export type AccentName = 'navy' | 'cobalt' | 'slate' | 'teal' | 'pine' | 'olive' | 'ochre' | 'clay' | 'mulberry' | 'graphite';
+export type AccentName = 'navy' | 'cobalt' | 'slate' | 'teal' | 'pine' | 'olive' | 'ochre' | 'clay' | 'mulberry' | 'crimson' | 'graphite';
 /** Every accent name, in picker order. Each is a valid data-accent value. */
 export declare const accents: AccentName[];
 
@@ -281,7 +281,7 @@ export interface AccentPickerProps extends Omit<React.HTMLAttributes<HTMLDivElem
   defaultValue?: AccentName;
   /** Put the name in data-accent on the element to re-hue. */
   onValueChange?: (accent: AccentName) => void;
-  /** Which hues to offer. Default: all ten. */
+  /** Which hues to offer. Default: all eleven. */
   options?: AccentName[];
   label?: React.ReactNode;
   /** Show the picked hue's name. Default true. */

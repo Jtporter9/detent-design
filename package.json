@@ -1,6 +1,6 @@
 {
   "name": "@pixelpeaklabs/detent",
-  "version": "0.9.3",
+  "version": "0.10.0",
   "description": "Detent: the Pixel Peak Labs design system. React components, tokens and motion for client sites.",
   "main": "./dist/index.js",
   "scripts": {

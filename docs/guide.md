@@ -67,7 +67,7 @@ Their own sites share a look: near-black pages, white type, one blue or indigo a
 
 ## Color
 
-One tinted neutral ramp, three text roles, one hue at a time. Four palettes ship, each light and dark, and ten accents work inside any of them.
+One tinted neutral ramp, three text roles, one hue at a time. Six palettes ship, each light and dark, and eleven accents work inside any of them.
 
 - Pages are `background`. Cards and fields are `card`. Tracks and neutral badges are `muted`. Hover and selected rows are `accent`.
 - Text is `foreground`. Descriptions and inactive labels are `foreground-soft`. Meta, captions and placeholders are `muted-foreground`, never body copy.
@@ -92,17 +92,20 @@ Set `data-theme` on the page. A palette changes the hue and gives the neutrals a
 | Navy | `light`, `dark` | The default. Deep navy on warm paper and graphite: consulting, finance, most client work |
 | Cobalt | `cobalt-light`, `cobalt-dark` | Software, health, anything that should feel a little brighter |
 | Pine | `pine-light`, `pine-dark` | Outdoors, property, food, home services |
+| Ochre | `ochre-light`, `ochre-dark` | Makers, cafes, craft. Its buttons carry dark text |
+| Crimson | `crimson-light`, `crimson-dark` | Sport, restaurants, anything that wants to be bold. Read the note on red below |
 | Mulberry | `mulberry-light`, `mulberry-dark` | Studios, hospitality, retail |
 
 ### Accents
 
 Put `data-accent` on the page, a section or one component and everything inside takes that hue: `<html data-theme="light" data-accent="teal">`. It works on every palette, light or dark.
 
-The ten: `navy`, `cobalt`, `slate`, `teal`, `pine`, `olive`, `ochre`, `clay`, `mulberry`, `graphite`. Each is five tokens: `hue-teal` (the fill), `hue-teal-on` (text on it), `hue-teal-edge`, `hue-teal-ink` (the hue as text) and `hue-teal-soft` (the tint).
+The eleven: `navy`, `cobalt`, `slate`, `teal`, `pine`, `olive`, `ochre`, `clay`, `mulberry`, `crimson`, `graphite`. Each is five tokens: `hue-teal` (the fill), `hue-teal-on` (text on it), `hue-teal-edge`, `hue-teal-ink` (the hue as text) and `hue-teal-soft` (the tint).
 
 - One accent per product, picked once. Use several at the same time only to tell categories or people apart, as a tint behind a word (`Badge hue="mulberry"`) or as the fill of an `Avatar`. Always with a word or a name.
 - `graphite` is the quiet choice when the client's photographs should carry the colour.
-- Some accents sit near a status colour: `ochre` by `warning`, `clay` by `destructive`, and `teal` and `pine` by `success`. Keep the accent for solid fills and statuses for tinted labels with a word.
+- Some accents sit near a status colour: `ochre` by `warning`, `clay` and `crimson` by `destructive`, and `teal` and `pine` by `success`. Keep the accent for solid fills and statuses for tinted labels with a word.
+- With `crimson`, the main button and a destructive button are both red. Never put the two side by side: open a destructive action from a quiet button or a menu, name it ("Delete invoice"), and confirm it in a Dialog.
 - Every hue is held to low saturation on purpose. In the light themes the fills are deep with light text; in the dark themes they are mid-tones with light text, never pastels. `ochre` is the one light fill and takes dark text. When you add a client's hue, bring its saturation down to match before you check the contrast.
 
 Checked contrast (WCAG 2) for the two navy themes, light then dark. The same pairs, and every accent in every theme, pass the same floors:
@@ -227,7 +230,7 @@ In React Native, a button is one animated view inside a `Pressable` that scales 
 | Slider | A value where the rough position matters more than the digits |
 | NumberField | A small exact number, stepped or typed |
 | FileDrop | Choosing files by drop or by browsing |
-| AccentPicker | Letting someone pick one of the ten accents |
+| AccentPicker | Letting someone pick one of the eleven accents |
 | Dialog | A short decision that must interrupt |
 | Sheet | A longer task or detail beside the page |
 | Popover | A small panel of controls beside its trigger |
@@ -282,7 +285,7 @@ In React Native, a button is one animated view inside a `Pressable` that scales 
 | RingCheck | The moment something is finished |
 | LabelRows | Short facts: a label and its words, row by row |
 
-Also on `window.Detent`: `Icon`, `Kbd`, `accents` (the ten names), `motion` (the numbers above as an object) and `useReducedMotion`.
+Also on `window.Detent`: `Icon`, `Kbd`, `accents` (the eleven names), `motion` (the numbers above as an object) and `useReducedMotion`.
 
 ### Full patterns
 
@@ -332,7 +335,7 @@ Plain, specific, a little dry. Write like a good label on a piece of equipment.
 
 ## Re-skinning for a client
 
-The motion, the flat controls, the radii and the neutral ramp stay. Start by looking for the client's hue among the ten accents: if one is close enough, set `data-accent` and stop. Otherwise three things change.
+The motion, the flat controls, the radii and the neutral ramp stay. Start by looking for the client's hue among the eleven accents: if one is close enough, set `data-accent` and stop. Otherwise three things change.
 
 1. **The hue.** Replace five tokens in both themes: `primary`, `primary-foreground`, `primary-edge`, `primary-ink`, `primary-soft`. Check them with numbers: `primary-foreground` on `primary` at 4.5:1 (use dark text on a light hue, light text on a deep one); `primary-edge` at 3:1 on `background` and `card`, and clearly darker than `primary`; `primary-ink` at 4.5:1 on `background`, `card`, `muted` and `primary-soft`. A light theme nearly always needs a deeper `primary-ink` than the fill.
 2. **The display face.** Change the `display` family in `tokens.json`. It needs a 600 weight and enough character to carry a page at 40px and up. Keep Geist for text unless the client owns a text face. By default `display` and `body` are both Geist, so changing `display` alone gives a client their own headings.

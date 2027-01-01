@@ -1,6 +1,6 @@
 const fs = require('fs'); const { hues, neutrals, base } = require('./hues.js');
 const T = JSON.parse(fs.readFileSync(__dirname + '/tokens.v1.json', 'utf8'));
-const PAL = ['cobalt', 'pine', 'mulberry']; const cap = (s) => s[0].toUpperCase() + s.slice(1);
+const PAL = ['cobalt', 'pine', 'mulberry', 'ochre', 'crimson']; const cap = (s) => s[0].toUpperCase() + s.slice(1);
 T.color.themes = [{ id: 'light', name: 'Navy light' }, { id: 'dark', name: 'Navy dark' }, ...PAL.flatMap((p) => [{ id: p + '-light', name: cap(p) + ' light' }, { id: p + '-dark', name: cap(p) + ' dark' }])];
 const PK = { primary: 'fill', 'primary-foreground': 'on', 'primary-edge': 'edge', 'primary-ink': 'ink', 'primary-soft': 'soft' };
 for (const t of T.color.tokens) {

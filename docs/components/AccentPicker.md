@@ -1,10 +1,10 @@
 # AccentPicker
 
-A row of ten coloured keys. The picked one gets a check, and its name is what you put in `data-accent`.
+A row of eleven coloured keys. The picked one gets a check, and its name is what you put in `data-accent`.
 
 ## You provide
 - `value` and `onValueChange`, or `defaultValue` ("navy"). The value is an accent name.
-- `options`: which names to offer, all ten by default. The list is also on `Detent.accents`.
+- `options`: which names to offer, all eleven by default. The list is also on `Detent.accents`.
 - `label` ("Accent"). `showName={false}` hides the name of the picked hue.
 
 ## Using an accent
@@ -18,7 +18,7 @@ const [accent, setAccent] = useState("cobalt");
 </main>
 ```
 
-- The names: `navy`, `cobalt`, `slate`, `teal`, `pine`, `olive`, `ochre`, `clay`, `mulberry`, `graphite`.
+- The names: `navy`, `cobalt`, `slate`, `teal`, `pine`, `olive`, `ochre`, `clay`, `mulberry`, `crimson`, `graphite`.
 - `data-accent` sets six tokens: `primary`, `primary-foreground`, `on-primary`, `primary-edge`, `primary-ink` and `primary-soft`. It works in every theme, light and dark, each with its own values. Neutrals and status colours stay as they are.
 - No picker is needed. A fixed `data-accent="teal"` on the page root is a complete re-skin.
 

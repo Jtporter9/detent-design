@@ -2,6 +2,14 @@
 
 Written for the person updating a project. "Do this" means you have to act.
 
+## 0.10.0 (2027-01-01)
+
+Nothing you already use changed color.
+
+- Two new palettes, each light and dark: Ochre (`ochre-light`, `ochre-dark`) and Crimson (`crimson-light`, `crimson-dark`). That makes six.
+- New accent `crimson`, the eleventh. Crimson is close to the destructive red, so read the note in the guide before you use it.
+- Do this if you show an AccentPicker without `options`: it now offers eleven colors. Pass `options` to keep your ten.
+
 ## 0.9.3 (2027-01-01)
 
 No component changed.

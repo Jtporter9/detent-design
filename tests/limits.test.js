@@ -4,11 +4,11 @@ let pass = 0; let fail = 0; const ok = (n, c, d = '') => { if (c) pass += 1; els
 const css = L.read(path.join(L.C, 'bundle.css'));
 ok('no 13px or 15px text', !/font-size: 1[35]px/.test(css), css.match(/.{60}font-size: 1[35]px/g));
 const readmes = fs.readdirSync(path.join(L.root, 'docs/components')).length; ok('the component list is frozen at 73: a new one needs two real projects asking for it', readmes <= 73, readmes);
-// every contrast promise in the token descriptions, in all eight themes
+// every contrast promise in the token descriptions, in every theme
 const V = Object.fromEntries(JSON.parse(L.read(path.join(L.C, '../tokens.json'))).color.tokens.map((t) => [t.name, t.value])); const themes = Object.keys(V.background);
 const g = (n, id) => (typeof V[n] === 'string' ? g(V[n].slice(1, -1), id) : V[n][id]); const t = (f, on, min) => on.forEach((b) => themes.forEach((id) => { const r = ratio(g(f, id), g(b, id)); ok(`${f} on ${b}, ${id}`, r >= min, r); }));
 const S = ['background', 'card', 'muted']; t('foreground', [...S, 'popover', 'accent', 'secondary'], 4.5); t('foreground-soft', [...S, 'accent'], 4.5); t('muted-foreground', [...S, 'popover'], 4.5); t('inverse-foreground', ['inverse'], 4.5); t('input', [...S, 'accent'], 3); t('ring', S, 3); t('on-primary', ['primary'], 4.5); t('primary-edge', ['background', 'card'], 3); t('primary-ink', [...S, 'primary-soft'], 4.5); t('on-destructive', ['destructive'], 4.5); t('destructive-ink', ['background', 'card', 'destructive-soft'], 4.5); t('success', ['background', 'card', 'success-soft'], 4.5); t('warning', ['background', 'card', 'warning-soft'], 4.5); t('muted', ['background'], 1.2);
-for (const h of 'navy cobalt slate teal pine olive ochre clay mulberry graphite'.split(' ')) { t(`hue-${h}-on`, [`hue-${h}`], 4.5); t(`hue-${h}-edge`, S, 3); t(`hue-${h}-ink`, [...S, 'popover', `hue-${h}-soft`], 4.5); } for (let i = 1; i < 7; i += 1) t(`chart-${i}`, ['card'], 3);
+for (const h of 'navy cobalt slate teal pine olive ochre clay mulberry crimson graphite'.split(' ')) { t(`hue-${h}-on`, [`hue-${h}`], 4.5); t(`hue-${h}-edge`, S, 3); t(`hue-${h}-ink`, [...S, 'popover', `hue-${h}-soft`], 4.5); } for (let i = 1; i < 7; i += 1) t(`chart-${i}`, ['card'], 3);
 (async () => {
   const b = await L.browser.launch();
   for (const n of L.names()) {
